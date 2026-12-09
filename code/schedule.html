@@ -1,0 +1,112 @@
+<!-- =============================================================
+     Meetup #12 agenda - paste into a Code Block on /schedule
+     Code Block settings: Display Source OFF (so it renders as HTML).
+     WCAG: 1.3.1 Info and Relationships, 1.4.10 Reflow.
+     Explicit ARIA roles on the table parts: when CSS changes a table's
+     display value, some browsers (WebKit and Chromium historically)
+     drop its table semantics. Restating the roles keeps the header
+     associations for screen readers in the stacked-card layout.
+     ============================================================= -->
+<style>
+  .adm-schedule { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
+  .adm-schedule caption { text-align: left; font-weight: 700; font-size: 1.2rem; padding: 0 0 12px; }
+  .adm-schedule th,
+  .adm-schedule td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid currentColor; }
+  .adm-schedule thead th { border-bottom-width: 2px; }
+  .adm-schedule time,
+  .adm-schedule .adm-nowrap { white-space: nowrap; }
+
+  /* Under 600px: each row becomes a card. No horizontal scrolling. */
+  @media (max-width: 599.98px) {
+    .adm-schedule,
+    .adm-schedule caption,
+    .adm-schedule tbody,
+    .adm-schedule tr,
+    .adm-schedule th,
+    .adm-schedule td { display: block; }
+
+    /* Visually hidden, NOT display:none: the column headers must stay
+       in the accessibility tree so cells keep their header association. */
+    .adm-schedule thead {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+    }
+    .adm-schedule tr { border: 1px solid currentColor; border-radius: 6px; padding: 8px 14px; margin: 0 0 14px; }
+    .adm-schedule th[scope="row"] { padding: 6px 0 8px; font-size: 1.1rem; }
+    .adm-schedule td { border: 0; padding: 3px 0; }
+
+    /* Visible label for sighted users. The "/ ''" form gives the generated
+       text an empty alternative so screen readers don't read the header
+       twice; browsers that don't support it keep the line above. */
+    .adm-schedule td::before { content: attr(data-label) ": "; font-weight: 700; }
+    .adm-schedule td::before { content: attr(data-label) ": " / ""; }
+  }
+</style>
+
+<table class="adm-schedule" role="table">
+  <caption>Agenda for Meetup #12, Saturday 16 January 2027, 10:00 to 14:00 West Africa Time (concept event)</caption>
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col">Session</th>
+      <th role="columnheader" scope="col">Time</th>
+      <th role="columnheader" scope="col">Speaker</th>
+      <th role="columnheader" scope="col">Room</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row">Arrival, check-in and coffee</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T10:00+01:00">10:00</time> to <time datetime="2027-01-16T10:30+01:00">10:30</time></td>
+      <td role="cell" data-label="Speaker">Organising team</td>
+      <td role="cell" data-label="Room">Lobby</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Welcome and community notes</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T10:30+01:00">10:30</time> to <time datetime="2027-01-16T10:40+01:00">10:40</time></td>
+      <td role="cell" data-label="Speaker">Organising team</td>
+      <td role="cell" data-label="Room">Main hall</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Talk: Accessible forms without a framework</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T10:40+01:00">10:40</time> to <time datetime="2027-01-16T11:20+01:00">11:20</time></td>
+      <td role="cell" data-label="Speaker">Chiamaka Obi</td>
+      <td role="cell" data-label="Room">Main hall</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Break</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T11:20+01:00">11:20</time> to <time datetime="2027-01-16T11:35+01:00">11:35</time></td>
+      <td role="cell" data-label="Speaker">None</td>
+      <td role="cell" data-label="Room">Lobby</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Talk: Offline-first apps for low-bandwidth users</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T11:35+01:00">11:35</time> to <time datetime="2027-01-16T12:15+01:00">12:15</time></td>
+      <td role="cell" data-label="Speaker">Ifeoluwa Adeyemi</td>
+      <td role="cell" data-label="Room">Main hall</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Lightning talk: CI pipelines on a tight budget</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T12:15+01:00">12:15</time> to <time datetime="2027-01-16T12:30+01:00">12:30</time></td>
+      <td role="cell" data-label="Speaker">Musa Danjuma</td>
+      <td role="cell" data-label="Room">Main hall</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Lightning talk: Testing screen reader support in Hausa and Yoruba</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T12:30+01:00">12:30</time> to <time datetime="2027-01-16T12:45+01:00">12:45</time></td>
+      <td role="cell" data-label="Speaker">Hauwa Bello</td>
+      <td role="cell" data-label="Room">Main hall</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Lunch and networking</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T12:45+01:00">12:45</time> to <time datetime="2027-01-16T13:30+01:00">13:30</time></td>
+      <td role="cell" data-label="Speaker">None</td>
+      <td role="cell" data-label="Room">Courtyard</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Open Q&amp;A with all speakers, then close</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T13:30+01:00">13:30</time> to <time datetime="2027-01-16T14:00+01:00">14:00</time></td>
+      <td role="cell" data-label="Speaker">All speakers</td>
+      <td role="cell" data-label="Room">Main hall</td>
+    </tr>
+  </tbody>
+</table>

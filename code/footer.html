@@ -1,0 +1,169 @@
+<!-- =============================================================
+     Abuja Dev Meetup (concept) - FOOTER Code Injection (site-wide)
+     WHERE: Code Injection > Footer (see build step 3)
+     WHAT:
+       1. Icon-only social links get an aria-label from their href domain;
+          their SVGs get aria-hidden="true" + focusable="false".
+       2. YouTube/Vimeo iframes get a descriptive title attribute.
+       3. Form fields get autocomplete tokens (WCAG 1.3.5).
+     HOW IT SURVIVES PAGE CHANGES: a MutationObserver re-runs the fixes
+     whenever nodes are added. See the explanation on the build page.
+     All fixes are idempotent (marked with data-adm-* attributes), so
+     re-running them is cheap and safe.
+     ============================================================= -->
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- CONFIG: edit these ---------- */
+  var ORG = 'Abuja Dev Meetup';
+
+  // Domain -> readable service name.
+  var SOCIAL_NAMES = {
+    'x.com': 'X', 'twitter.com': 'X', 'linkedin.com': 'LinkedIn',
+    'github.com': 'GitHub', 'instagram.com': 'Instagram',
+    'youtube.com': 'YouTube', 'facebook.com': 'Facebook',
+    'meetup.com': 'Meetup', 'discord.gg': 'Discord', 'discord.com': 'Discord',
+    'tiktok.com': 'TikTok', 'mastodon.social': 'Mastodon', 'threads.net': 'Threads'
+  };
+
+  // YouTube video ID -> iframe title. The ID is the 11 characters after
+  // "watch?v=" or "youtu.be/" in your video URL.
+  var VIDEO_TITLES = {
+    'REPLACE_ID_1': 'Video: Accessible forms without a framework, talk by Chiamaka Obi',
+    'REPLACE_ID_2': 'Video: Offline-first apps for low-bandwidth users, talk by Ifeoluwa Adeyemi'
+  };
+
+  // Label text -> autocomplete token. First match wins, so specific
+  // patterns ("first name") come before general ones ("name").
+  var AUTOCOMPLETE_RULES = [
+    [/first\s*name|given\s*name/i, 'given-name'],
+    [/last\s*name|surname|family\s*name/i, 'family-name'],
+    [/^\s*(full\s*)?name\b/i, 'name'],
+    [/e-?mail/i, 'email'],
+    [/phone|mobile|telephone/i, 'tel'],
+    [/company|organi[sz]ation|employer/i, 'organization'],
+    [/job\s*title/i, 'organization-title']
+  ];
+  /* ---------- end config ---------- */
+
+  function hostOf(href) {
+    try { return new URL(href, location.href).hostname.replace(/^www\./, ''); }
+    catch (e) { return ''; }
+  }
+
+  function serviceName(host) {
+    for (var d in SOCIAL_NAMES) {
+      if (host === d || host.slice(-(d.length + 1)) === '.' + d) return SOCIAL_NAMES[d];
+    }
+    return host; // unknown domain: the domain itself is still better than nothing
+  }
+
+  // Text a screen reader would get from the link's content, ignoring SVGs
+  // and images with empty alt.
+  function textContentOf(a) {
+    var c = a.cloneNode(true);
+    c.querySelectorAll('svg, img[alt=""], img:not([alt])').forEach(function (n) { n.remove(); });
+    var imgAlt = '';
+    c.querySelectorAll('img[alt]').forEach(function (i) { imgAlt += i.alt; });
+    return (c.textContent + imgAlt).trim();
+  }
+
+  /* 1. Icon-only social links */
+  function fixSocialLinks() {
+    document.querySelectorAll('a[href]:not([data-adm-social])').forEach(function (a) {
+      if (!a.querySelector('svg, img')) return;            // not an icon link
+      if (textContentOf(a)) return;                         // already has text
+      var host = hostOf(a.href);
+      if (!host || host === location.hostname) return;      // only external links
+
+      var existing = (a.getAttribute('aria-label') || '').trim();
+      if (!existing) {
+        var label = ORG + ' on ' + serviceName(host);
+        if (a.target === '_blank') label += ' (opens in a new tab)';
+        a.setAttribute('aria-label', label);
+      }
+      // Hide the icon itself so it isn't announced as "image" or read twice.
+      a.querySelectorAll('svg').forEach(function (s) {
+        s.setAttribute('aria-hidden', 'true');
+        s.setAttribute('focusable', 'false');               // old IE/Edge tab stop
+      });
+      a.setAttribute('data-adm-social', '1');
+    });
+  }
+
+  /* 2. Video iframe titles - WCAG 4.1.2 Name, Role, Value (frames need a name) */
+  var GENERIC_TITLE = /^(youtube( video player)?|vimeo|video|embedded content)?$/i;
+  function fixVideoFrames() {
+    document.querySelectorAll('iframe:not([data-adm-title])').forEach(function (f) {
+      var src = f.getAttribute('src') || f.getAttribute('data-src') || '';
+      if (!/youtube(-nocookie)?\.com|youtu\.be|vimeo\.com/i.test(src)) return; // not loaded yet, or not a video
+      var m = src.match(/(?:embed\/|v=|youtu\.be\/)([\w-]{11})/);
+      var mapped = m && VIDEO_TITLES[m[1]];
+      var current = (f.getAttribute('title') || '').trim();
+      if (mapped) {
+        f.setAttribute('title', mapped);
+      } else if (GENERIC_TITLE.test(current)) {
+        f.setAttribute('title', 'Embedded video' + (current ? ' (' + current + ')' : ''));
+      } else if (!/^video:/i.test(current)) {
+        f.setAttribute('title', 'Video: ' + current);       // oEmbed title, made explicit
+      }
+      f.setAttribute('data-adm-title', '1');
+    });
+  }
+
+  /* 3. Autocomplete tokens - WCAG 1.3.5 Identify Input Purpose */
+  function labelOf(el) {
+    if (el.labels && el.labels.length) return el.labels[0].textContent;
+    var ids = el.getAttribute('aria-labelledby');
+    if (ids) {
+      return ids.split(/\s+/).map(function (id) {
+        var n = document.getElementById(id); return n ? n.textContent : '';
+      }).join(' ');
+    }
+    return el.getAttribute('aria-label') || el.getAttribute('placeholder') || el.name || '';
+  }
+  function fixAutocomplete() {
+    document.querySelectorAll('form input:not([data-adm-ac]), form textarea:not([data-adm-ac])').forEach(function (el) {
+      el.setAttribute('data-adm-ac', '1');
+      var ac = el.getAttribute('autocomplete');
+      if (ac && ac !== 'off' && ac !== 'on') return;        // respect a real token already set
+      if (/^(hidden|checkbox|radio|submit|button|file|range|color)$/i.test(el.type)) return;
+      if (el.type === 'email') { el.setAttribute('autocomplete', 'email'); return; }
+      if (el.type === 'tel')   { el.setAttribute('autocomplete', 'tel');   return; }
+      var text = labelOf(el);
+      for (var i = 0; i < AUTOCOMPLETE_RULES.length; i++) {
+        if (AUTOCOMPLETE_RULES[i][0].test(text)) {
+          el.setAttribute('autocomplete', AUTOCOMPLETE_RULES[i][1]);
+          return;
+        }
+      }
+    });
+  }
+
+  function runAll() {
+    fixSocialLinks();
+    fixVideoFrames();
+    fixAutocomplete();
+  }
+
+  // Batch bursts of DOM changes into one pass per animation frame.
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; runAll(); });
+  }
+
+  runAll();
+  var admObserver = new MutationObserver(schedule);
+  admObserver.observe(document.body, {
+    childList: true,          // new blocks, lazy-loaded iframes, swapped page content
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['src']  // lazy iframes that get src set later
+  });
+  // Back/forward cache restores don't fire DOMContentLoaded.
+  window.addEventListener('pageshow', runAll);
+})();
+</script>

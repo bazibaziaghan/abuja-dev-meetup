@@ -1,0 +1,71 @@
+<!-- =============================================================
+     Abuja Dev Meetup (concept) - HEADER Code Injection (site-wide)
+     WHERE: Code Injection > Header (see build step 3)
+     WHAT:  a "Skip to main content" link, shown only on keyboard focus.
+     WHY a script and not a plain <a> here: the Header box is injected
+     into <head>. A raw <a> in <head> is a parse error that makes the
+     browser close <head> early and pull everything after it into
+     <body>. So we create the link and insert it as the first child of
+     <body> once the DOM is ready.
+     ============================================================= -->
+<style>
+  /* Hidden above the viewport until it receives keyboard focus.
+     transform keeps it focusable (display:none would not). */
+  .adm-skip {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 2147483647;            /* above the sticky header */
+    padding: 12px 16px;
+    background: #14171C;            /* white on #14171C = 17.96:1 */
+    color: #FFFFFF !important;
+    font-weight: 700;
+    text-decoration: underline;
+    border-radius: 4px;
+    transform: translateY(-300%);
+  }
+  .adm-skip:focus-visible,
+  .adm-skip:focus { transform: none; }
+
+  /* The skip target gets tabindex="-1" so it can take focus; it is not
+     a control, so it shouldn't draw a ring around the whole page. */
+  main[tabindex="-1"]:focus,
+  main[tabindex="-1"]:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // 7.1 wraps page content in <main id="page">. Fall back to any <main>.
+  var main = document.getElementById('page') || document.querySelector('main');
+  if (!main) return;
+  if (!main.id) main.id = 'adm-main';
+
+  // Recent 7.1 templates may already print their own "Skip to Content"
+  // link. Reuse it instead of adding a second one (two identical
+  // links is noise for screen reader users).
+  var skip = null;
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    if (!skip && /skip/i.test(a.textContent)) skip = a;
+  });
+  if (!skip) {
+    skip = document.createElement('a');
+    skip.textContent = 'Skip to main content';
+    document.body.insertBefore(skip, document.body.firstChild);
+  }
+  skip.classList.add('adm-skip');
+  skip.setAttribute('href', '#' + main.id);
+
+  // Move focus, not just scroll. Without this, some browsers scroll to
+  // the target but the next Tab goes back to the header.
+  skip.addEventListener('click', function (e) {
+    var target = document.getElementById(main.id) || document.querySelector('main');
+    if (!target) return;
+    e.preventDefault();
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus();
+    target.scrollIntoView();
+  });
+});
+</script>

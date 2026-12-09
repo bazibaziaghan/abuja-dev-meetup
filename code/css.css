@@ -1,0 +1,75 @@
+/* =============================================================
+   Abuja Dev Meetup (concept) - site-wide accessibility CSS
+   WHERE: Custom CSS panel (see build step 3).
+   Squarespace runs this panel through a LESS compiler, so this
+   file sticks to plain CSS. The schedule table's CSS lives in its
+   own Code Block for that reason (it uses newer syntax).
+   ============================================================= */
+
+/* 1) FOCUS INDICATOR - WCAG 2.4.7 Focus Visible, 1.4.11 Non-text Contrast
+   Two-tone ring: a 2px yellow band (#FFC845) right against the element,
+   then a 3px near-black outline (#14171C) outside it.
+   - On light sections the black ring touches the background: 17.96:1 / 15.82:1
+   - On dark sections the yellow band does: 8.12:1 on #163A2B, 11.63:1 on #14171C
+   - On green Accent buttons the yellow band gives 4.28:1
+   So at least one band clears 3:1 whatever the section theme, and we
+   don't depend on Squarespace's section-theme class names.
+   !important is needed because template button styles set their own outline/box-shadow. */
+:focus-visible {
+  outline: 3px solid #14171C !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px #FFC845 !important;
+}
+
+/* 2) LINKS IN BODY TEXT ARE UNDERLINED - WCAG 1.4.1 Use of Color
+   The Accent green vs body text is only 2.72:1, so colour alone can't
+   identify a link. Selector covers 7.1 text blocks; check it in DevTools. */
+.sqs-html-content a,
+.sqs-block-html a {
+  text-decoration: underline !important;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 0.08em;
+}
+
+/* 3) REDUCED MOTION - WCAG 2.3.3 (AAA) and good practice for 2.2.2
+   Users who ask the OS for less motion get no animation at all.
+   7.1 "Site Styles > Animations" hides elements and reveals them with
+   classes like .preFade/.fadeIn, .preSlide/.slideIn, .preScale, .preClip,
+   .preFlex. If we only killed the animation, elements could stay hidden
+   (opacity 0), so we also force their end state.
+   These class names come from 7.1's markup; confirm them in DevTools
+   (Elements panel, search "pre") on your template. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .preFade, .preSlide, .preScale, .preClip, .preFlex,
+  [data-animation-role] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  html { scroll-behavior: auto !important; }
+}
+
+/* 4) TEXT SPACING SAFETY - WCAG 1.4.12
+   Fixed heights on text containers clip text when users apply custom
+   spacing. Fluid Engine sizes blocks by rows; this lets text grow. */
+.sqs-html-content { overflow: visible !important; }
+
+/* 5) MARKDOWN AND TEXT BLOCK LINKS
+   Found while checking the live build: Fluid Engine renders Markdown
+   blocks as .sqs-block-content (no .sqs-html-content), so rule 2
+   missed them. p/li scoping keeps buttons out. */
+.sqs-block-content p a,
+.sqs-block-content li a {
+  text-decoration: underline !important;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 0.08em;
+}

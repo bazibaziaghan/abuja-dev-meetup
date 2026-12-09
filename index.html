@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abuja Dev Meetup Build Kit</title>
+<meta name="claude:search" content="A complete build kit for an accessible Squarespace 7.1 portfolio site for a fictional Abuja tech meetup. It holds the site map, a contrast-checked colour palette, all page copy, paste-ready CSS, header and footer code injection, an accessible schedule table, Event JSON-LD, click-by-click build steps, a WCAG 2.2 test checklist and a case study template. Styled in deep green, sand and yellow like the site it describes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, confident, a senior colleague's handover.
+   IDEA: the meetup's own printed programme / build binder.
+   PICTURE: the palette itself as swatch cards with their ratios, plus the live schedule table.
+   COLOUR and TYPE: the site's palette (deep green, sand, accent green, yellow focus); Space Grotesk + Atkinson Hyperlegible.
+   LAYOUT: deep-green masthead, sticky section links, one reading column with wide tables and code. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#101511);--paper:light-dark(#F5F0E6,#18201b);--ink:light-dark(#14171C,#EEF0EA);--soft:light-dark(#4a524d,#b9c2bb);
+--line:light-dark(#d9d2c3,#2d3a32);--green:light-dark(#0B6B3A,#7fd3a3);--deep:#163A2B;--sand:#F5F0E6;--yellow:#FFC845;--codebg:light-dark(#14171C,#0a0d0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px);margin-top:0}h3{font-size:22px;margin-top:1.6em}h4{font-size:18px;margin-top:1.3em}
+a{color:var(--green);text-underline-offset:.15em}
+:focus-visible{outline:3px solid #14171C;outline-offset:2px;box-shadow:0 0 0 2px #FFC845}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.mast{background:var(--deep);color:var(--sand)}
+.mast a{color:var(--yellow)}
+.mast p{max-width:62ch;font-size:19px}
+.tag{display:inline-block;background:var(--yellow);color:#14171C;font-weight:700;padding:4px 10px;border-radius:3px;font-size:15px;margin-bottom:18px}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:32px}
+.sw{border-radius:8px;padding:14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.25)}
+.sw b{font-family:"Space Grotesk";font-size:15px}.sw span{font-size:14px;line-height:1.35}
+.sw .big{font-family:"Space Grotesk";font-size:26px;font-weight:700}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;max-width:1120px;margin:0 auto;padding:6px max(5vw,16px)}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.toc a:hover{background:var(--line)}
+section.part{border-bottom:1px solid var(--line)}
+section.part:nth-of-type(even){background:var(--paper)}
+.num{font-family:"Space Grotesk";color:var(--green);font-weight:700;font-size:16px;display:block;margin-bottom:6px}
+.lead{font-size:19px;max-width:66ch}
+p,li{max-width:72ch}
+.note{border-left:4px solid var(--yellow);background:light-dark(#fff8e6,#2a2614);padding:12px 16px;margin:16px 0;border-radius:0 6px 6px 0;max-width:80ch}
+.why{border-left:4px solid var(--green);background:light-dark(#eef6f1,#16241c);padding:12px 16px;margin:16px 0;border-radius:0 6px 6px 0;max-width:80ch}
+.check{display:inline-block;font-size:13px;font-weight:700;background:var(--yellow);color:#14171C;padding:1px 7px;border-radius:3px;vertical-align:1px}
+table{border-collapse:collapse;width:100%;margin:12px 0 24px;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink);font-family:"Space Grotesk";font-size:15px}
+td.r,th.r{text-align:right;white-space:nowrap}
+.chip{display:inline-block;width:18px;height:18px;border-radius:4px;vertical-align:-3px;margin-right:6px;border:1px solid var(--line)}
+.pass{font-weight:700;color:var(--green)}
+.fail{font-weight:700;color:light-dark(#9b1c1c,#ff9b9b)}
+.blank{display:inline-block;min-width:5em;border-bottom:1px dashed var(--soft);color:var(--soft)}
+.code{margin:14px 0 26px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--codebg)}
+.codehead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px 8px 14px;background:#163A2B;color:#F5F0E6;font-size:15px}
+.codehead strong{font-family:"Space Grotesk"}
+.copy{font:700 15px "Atkinson Hyperlegible",sans-serif;background:#FFC845;color:#14171C;border:0;border-radius:5px;padding:0 14px;min-height:44px;cursor:pointer}
+pre{margin:0;padding:16px;overflow:auto;max-height:520px;color:#e9efe9;font:14px/1.55 ui-monospace,"Cascadia Code",Consolas,monospace;tab-size:2}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+:not(pre)>code{background:light-dark(#ece6d8,#26302a);padding:1px 5px;border-radius:4px;font-size:.9em}
+.copybox{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:14px 0 24px}
+section.part:nth-of-type(even) .copybox{background:var(--bg)}
+.copybox h4:first-child,.copybox h3:first-child{margin-top:0}
+.copybox .lbl{font-size:13px;font-weight:700;color:var(--soft);text-transform:none;display:block;margin-bottom:2px}
+.page-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:40px}
+.page-h code{font-size:15px}
+.preview{background:#FFFFFF;color:#14171C;border:1px dashed var(--line);border-radius:8px;padding:18px;margin:12px 0 24px;max-width:100%}
+ol.steps>li{margin-bottom:8px}
+ol.steps li::marker{font-weight:700;color:var(--green)}
+details{margin:10px 0}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+footer{background:var(--deep);color:var(--sand);font-size:15px}
+footer a{color:var(--yellow)}
+@media(max-width:900px){.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}nav.toc{position:static}}
+@media(max-width:600px){table{font-size:14px}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band mast">
+<div class="wrap">
+<span class="tag">Concept project: a fictional meetup</span>
+<h1>Abuja Dev Meetup: the Squarespace 7.1 build kit</h1>
+<p>Everything you need to build and defend an accessible, WCAG 2.2 AA–targeted Squarespace site: the plan, every word of copy, paste-ready code, click-by-click steps, a test checklist and a case study template. You do the building in the Squarespace editor. Nothing here invents test results.</p>
+<p style="font-size:16px">Items marked <span class="check">Check</span> are menu paths or markup details I'm not certain still match the current Squarespace interface. Confirm them before you rely on them, and use the search box in the Squarespace panel if a menu has moved.</p>
+<div class="swatches" aria-label="Site palette preview">
+ <div class="sw" style="background:#FFFFFF;color:#14171C"><b>Lightest 1</b><span class="big">#FFFFFF</span><span>Dark text 17.96:1</span></div>
+ <div class="sw" style="background:#F5F0E6;color:#14171C"><b>Lightest 2</b><span class="big">#F5F0E6</span><span>Dark text 15.82:1</span></div>
+ <div class="sw" style="background:#0B6B3A;color:#FFFFFF"><b>Accent</b><span class="big">#0B6B3A</span><span>White text 6.61:1</span></div>
+ <div class="sw" style="background:#163A2B;color:#F5F0E6"><b>Darkest 1</b><span class="big">#163A2B</span><span>Sand text 11.04:1</span></div>
+ <div class="sw" style="background:#14171C;color:#FFFFFF"><b>Darkest 2</b><span class="big">#14171C</span><span>White text 17.96:1</span></div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Deliverables"><div class="scroll">
+<a href="#plan">1. Site map and palette</a><a href="#copy">2. Page copy</a><a href="#code">3. Code</a><a href="#build">4. Build steps</a><a href="#test">5. Test checklist</a><a href="#case">6. Case study</a>
+</div></nav>
+
+<main>
+
+<!-- ================= 1 ================= -->
+<section class="part band" id="plan"><div class="wrap">
+<span class="num">Deliverable 1</span>
+<h2>Site map, palette and fonts</h2>
+<p class="lead">Seven pages, one Events collection, one H1 per page. The palette uses Squarespace 7.1's five-colour system, so every section theme pulls from colours that are already checked.</p>
+
+<h3>Site map</h3>
+<table class="stack">
+<thead><tr><th>Page</th><th>URL slug</th><th>Where it appears</th><th>H1</th><th>Main blocks</th></tr></thead>
+<tbody>
+<tr><td>Home</td><td><code>/</code></td><td>Site title link</td><td>Abuja's monthly meetup for people who build software</td><td>Hero text and 2 buttons, next event, about, access, call to action. Event JSON-LD in page header injection.</td></tr>
+<tr><td>Events</td><td><code>/events</code></td><td>Main navigation</td><td>Events (collection page title)</td><td>Events collection: #11 (past), #12 (next), #13</td></tr>
+<tr><td>Schedule</td><td><code>/schedule</code></td><td>Main navigation</td><td>Meetup #12 agenda</td><td>Text, Code Block with the table</td></tr>
+<tr><td>Talks</td><td><code>/talks</code></td><td>Main navigation</td><td>Talks</td><td>2 × (heading, Video block, transcript)</td></tr>
+<tr><td>Speakers</td><td><code>/speakers</code></td><td>Main navigation</td><td>Speakers for Meetup #12</td><td>4 × (heading, optional decorative image, bio)</td></tr>
+<tr><td>Register</td><td><code>/register</code></td><td>Header button "Register"</td><td>Register for Meetup #12</td><td>Text, native Form block</td></tr>
+<tr><td>Code of Conduct</td><td><code>/code-of-conduct</code></td><td>Footer link, plus links from Register and Home</td><td>Code of Conduct</td><td>Text only</td></tr>
+</tbody></table>
+<p>The navigation order is Events, Schedule, Talks, Speakers, then the Register button. The footer carries the concept notice, the Code of Conduct link and the social icons. Event item URLs are like <code>/events/meetup-12-building-for-every-user</code>.</p>
+<div class="why"><strong>Why:</strong> a consistent navigation order on every page meets 3.2.3 Consistent Navigation. The Register button sits in the header so the main task is one Tab away on every page. Repeating the Code of Conduct link in the footer gives two routes to it, which helps 2.4.5 Multiple Ways.</div>
+
+<h3>Palette for Site Styles → Colors</h3>
+<table>
+<thead><tr><th>Squarespace slot</th><th>Hex</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><span class="chip" style="background:#FFFFFF"></span>Lightest 1</td><td><code>#FFFFFF</code></td><td>Main page background (White theme)</td></tr>
+<tr><td><span class="chip" style="background:#F5F0E6"></span>Lightest 2</td><td><code>#F5F0E6</code></td><td>Warm sand for alternate sections (Light theme); button fill on dark sections</td></tr>
+<tr><td><span class="chip" style="background:#0B6B3A"></span>Accent</td><td><code>#0B6B3A</code></td><td>Links and primary buttons on light sections. Never use it as text on dark sections.</td></tr>
+<tr><td><span class="chip" style="background:#163A2B"></span>Darkest 1</td><td><code>#163A2B</code></td><td>Deep green hero and footer (Dark theme); headings on light</td></tr>
+<tr><td><span class="chip" style="background:#14171C"></span>Darkest 2</td><td><code>#14171C</code></td><td>Body text on light; Black theme background</td></tr>
+<tr><td><span class="chip" style="background:#FFC845"></span>Focus yellow (not in palette)</td><td><code>#FFC845</code></td><td>Used only in the Custom CSS focus ring. Squarespace has five palette slots and this one doesn't need a slot.</td></tr>
+</tbody></table>
+
+<h3>Contrast ratios</h3>
+<p>Calculated with the WCAG 2.x relative-luminance formula. Text needs 4.5:1 (1.4.3); focus rings and field borders need 3:1 (1.4.11). Check them again in the WebAIM Contrast Checker so you can show your own evidence.</p>
+<table class="stack">
+<thead><tr><th>Foreground</th><th>Background</th><th>Used for</th><th class="r">Ratio</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>#14171C</td><td>#FFFFFF</td><td>Body text, White sections</td><td class="r">17.96:1</td><td class="pass">Pass AAA</td></tr>
+<tr><td>#14171C</td><td>#F5F0E6</td><td>Body text, Light sections</td><td class="r">15.82:1</td><td class="pass">Pass AAA</td></tr>
+<tr><td>#163A2B</td><td>#FFFFFF</td><td>Headings, White sections</td><td class="r">12.54:1</td><td class="pass">Pass AAA</td></tr>
+<tr><td>#163A2B</td><td>#F5F0E6</td><td>Headings, Light sections</td><td class="r">11.04:1</td><td class="pass">Pass AAA</td></tr>
+<tr><td>#0B6B3A</td><td>#FFFFFF</td><td>Links, White sections</td><td class="r">6.61:1</td><td class="pass">Pass AA</td></tr>
+<tr><td>#0B6B3A</td><td>#F5F0E6</td><td>Links, Light sections</td><td class="r">5.82:1</td><td class="pass">Pass AA</td></tr>
+<tr><td>#FFFFFF</td><td>#0B6B3A</td><td>Primary button text, light sections</td><td class="r">6.61:1</td><td class="pass">Pass AA</td></tr>
+<tr><td>#FFFFFF</td><td>#163A2B</td><td>Secondary button text, light sections; body text, Dark sections</td><td class="r">12.54:1</td><td class="pass">Pass AAA</td></tr>
+<tr><td>#F5F0E6</td><td>#163A2B</td><td>Body text, Dark sections</td><td class="r">11.04:1</td><td class="pass">Pass AAA</td></tr>
+<tr><td>#14171C</td><td>#F5F0E6</td><td>Primary button on Dark/Black sections (sand fill, dark text)</td><td class="r">15.82:1</td><td class="pass">Pass AAA</td></tr>
+<tr><td>#FFFFFF</td><td>#14171C</td><td>Text on Black sections; skip link</td><td class="r">17.96:1</td><td class="pass">Pass AAA</td></tr>
+<tr><td>#F5F0E6</td><td>#14171C</td><td>Text on Black sections</td><td class="r">15.82:1</td><td class="pass">Pass AAA</td></tr>
+<tr><td>#163A2B</td><td>#FFFFFF</td><td>Form field border (non-text)</td><td class="r">12.54:1</td><td class="pass">Pass, 3:1 needed</td></tr>
+<tr><td>Focus: #14171C ring</td><td>#FFFFFF / #F5F0E6</td><td>Focus on light sections</td><td class="r">17.96 / 15.82:1</td><td class="pass">Pass, 3:1 needed</td></tr>
+<tr><td>Focus: #FFC845 band</td><td>#163A2B / #14171C</td><td>Focus on dark sections</td><td class="r">8.12 / 11.63:1</td><td class="pass">Pass, 3:1 needed</td></tr>
+<tr><td>Focus: #FFC845 band</td><td>#0B6B3A</td><td>Focus on a green button</td><td class="r">4.28:1</td><td class="pass">Pass, 3:1 needed</td></tr>
+<tr><td>#0B6B3A</td><td>#163A2B</td><td>Accent on dark: don't use</td><td class="r">1.90:1</td><td class="fail">Fail</td></tr>
+<tr><td>#0B6B3A</td><td>#14171C</td><td>Link colour vs body text</td><td class="r">2.72:1</td><td class="fail">Too close: links must be underlined (1.4.1)</td></tr>
+</tbody></table>
+<div class="why"><strong>Why these colours:</strong> green and white nod to Abuja and Nigeria without copying a flag. The sand second background gives rhythm between sections without a second hue. The two fails are listed deliberately. They are the pairs Squarespace's theme editor could produce by accident, so the build steps set those themes by hand, and the CSS underlines links so colour isn't the only cue.</div>
+
+<h3>Font pairing</h3>
+<table class="stack">
+<thead><tr><th>Use</th><th>Font</th><th>Settings</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Headings, buttons, navigation</td><td style="font-family:'Space Grotesk'">Space Grotesk</td><td>Weight 700 headings, 500 nav and buttons; letter spacing 0</td><td>Technical character suits a developer meetup; open shapes stay legible at large sizes.</td></tr>
+<tr><td>Body, forms, captions</td><td>Atkinson Hyperlegible</td><td>400 / 700, base size 18px desktop, line height 1.6</td><td>Designed by the Braille Institute for low-vision readers. It separates similar characters (I l 1, 0 O), which helps on the agenda's times and in form fields.</td></tr>
+</tbody></table>
+<div class="note"><span class="check">Check</span> Both are Google Fonts, but I can't confirm both are in Squarespace's built-in font picker today. Search for each in Site Styles → Fonts. If Atkinson Hyperlegible is missing, use <strong>Source Sans 3</strong> or <strong>Inter</strong> (both widely available). Avoid uploading font files: they add a custom @font-face step you'd then have to defend.</div>
+<p>Keep body text at 16px or more on mobile and don't use letter spacing on body text. In Site Styles → Fonts, check the paragraph sizes for both desktop and mobile.</p>
+</div></section>
+
+<!-- ================= 2 ================= -->
+<section class="part band" id="copy"><div class="wrap">
+<span class="num">Deliverable 2</span>
+<h2>All page copy</h2>
+<p class="lead">Final text for every page. Heading levels are marked: use Heading 1 / 2 / 3 / 4 styles in the text block, not bold paragraphs. Button and link text is written to make sense out of context (2.4.4 Link Purpose).</p>
+
+<div class="page-h"><h3>Site-wide</h3></div>
+<div class="copybox">
+<span class="lbl">Site title</span><p>Abuja Dev Meetup</p>
+<span class="lbl">Header button</span><p>Register</p>
+<span class="lbl">Announcement bar (optional)</span><p>Concept project: Abuja Dev Meetup is fictional and was made for a web accessibility portfolio.</p>
+<span class="lbl">Footer text</span><p>Abuja Dev Meetup is a concept website built on Squarespace 7.1 as a web accessibility portfolio piece. It is not a real organisation, and its events, speakers and talks are fictional. Designed and built by <em>your name</em>.</p>
+<p>Footer links: <strong>Code of Conduct</strong> → /code-of-conduct. The accessibility statement sits at the end of the Code of Conduct page.</p>
+<span class="lbl">Browser title format (SEO title)</span><p>Page name · Abuja Dev Meetup (concept)</p>
+</div>
+
+<div class="page-h"><h3>Home</h3><code>/</code></div>
+<div class="copybox">
+<span class="lbl">Small text above heading</span><p>Concept site · Fictional monthly tech meetup</p>
+<span class="lbl">H1</span><p><strong>Abuja's monthly meetup for people who build software</strong></p>
+<span class="lbl">Intro</span><p>Talks, demos and good conversation with developers, designers and data people across the FCT. Free to attend, on the third Saturday of every month.</p>
+<span class="lbl">Buttons</span><p>Primary: <strong>Register for Meetup #12</strong> → /register<br>Secondary: <strong>See the Meetup #12 agenda</strong> → /schedule</p>
+<span class="lbl">Image alt text (if you use a hero image)</span><p>Use an illustration or an abstract pattern, not a stock photo of people presented as attendees. If it's pure decoration, leave alt text empty. For a meaningful image, use for example: "Illustrated skyline of Abuja with Aso Rock behind it."</p>
+<span class="lbl">H2</span><p><strong>Next meetup</strong></p>
+<span class="lbl">H3</span><p><strong>Meetup #12: Building for every user</strong></p>
+<p>Saturday 16 January 2027, 10:00 to 14:00 West Africa Time<br>The Lattice Hall (fictional venue), Wuse II, Abuja</p>
+<p>Two talks on accessible forms and offline-first apps, two lightning talks, an open Q&amp;A with all four speakers, and lunch.</p>
+<p>Link: <strong>Read the full agenda for Meetup #12</strong> → /schedule</p>
+<span class="lbl">H2</span><p><strong>About the meetup</strong></p>
+<p>Abuja Dev Meetup brings together people who make software in the capital, from students writing their first API to engineers running systems for millions of users. Each month two speakers go deep on one topic, two more give five-minute lightning talks, and everyone stays for lunch.</p>
+<p>We keep it practical: real code, real constraints, and the problems you meet when building for users across Nigeria, from patchy networks to screen readers.</p>
+<span class="lbl">H2</span><p><strong>Accessible by default</strong></p>
+<ul>
+<li>Step-free entrance and an accessible toilet on the ground floor</li>
+<li>Live captions on the main screen during every talk</li>
+<li>A quiet room open all day</li>
+<li>Slides shared before each talk, with recordings and transcripts afterwards</li>
+</ul>
+<p>Tell us about any other access needs when you register. Link: <strong>Read our Code of Conduct</strong> → /code-of-conduct</p>
+<span class="lbl">CTA section, H2</span><p><strong>Save your seat for January</strong></p>
+<p>Places are free and limited to 80. Registration takes about a minute.</p>
+<p>Button: <strong>Register for Meetup #12</strong> → /register</p>
+</div>
+
+<div class="page-h"><h3>Events</h3><code>/events</code></div>
+<div class="copybox">
+<span class="lbl">Page intro (if your template shows a description above the list)</span>
+<p>All meetups are free and run from 10:00 to 14:00 West Africa Time unless noted. These are sample events for a concept site.</p>
+<h4>Event 1 (past)</h4>
+<p><strong>Title:</strong> Meetup #11: Shipping on small budgets<br><strong>Date:</strong> Saturday 12 December 2026, 10:00–14:00<br><strong>Location:</strong> The Lattice Hall (fictional venue), Wuse II, Abuja<br><strong>Excerpt:</strong> Our December meetup on keeping hosting, tooling and testing costs down without cutting corners.</p>
+<p><strong>Body:</strong> Two talks on running production apps on a small cloud bill and on building a test suite you can afford to keep, plus a year-end community round-up. Recordings are on the Talks page.</p>
+<h4>Event 2 (next)</h4>
+<p><strong>Title:</strong> Meetup #12: Building for every user<br><strong>Date:</strong> Saturday 16 January 2027, 10:00–14:00<br><strong>Location:</strong> The Lattice Hall (fictional venue), Wuse II, Abuja<br><strong>Excerpt:</strong> Accessible forms, offline-first apps, and testing screen readers in Nigerian languages.</p>
+<p><strong>Body:</strong> Chiamaka Obi shows how to build forms that work with screen readers and keyboards without a framework. Ifeoluwa Adeyemi explains how to design apps that keep working on a 2G connection. Musa Danjuma and Hauwa Bello give lightning talks on cheap CI pipelines and on screen reader support in Hausa and Yoruba. Then there's an open Q&amp;A and lunch.</p>
+<p>Links: <strong>See the Meetup #12 agenda</strong> → /schedule · <strong>Register for Meetup #12</strong> → /register</p>
+<h4>Event 3</h4>
+<p><strong>Title:</strong> Meetup #13: Data you can trust<br><strong>Date:</strong> Saturday 20 February 2027, 10:00–14:00<br><strong>Location:</strong> The Lattice Hall (fictional venue), Wuse II, Abuja<br><strong>Excerpt:</strong> Data validation, privacy by design, and what Nigeria's data protection rules mean for developers.</p>
+<p><strong>Body:</strong> Speakers to be announced. Expect a practical session on validating data at every boundary, and a discussion on designing for privacy from the first commit. Registration opens in January.</p>
+</div>
+
+<div class="page-h"><h3>Schedule</h3><code>/schedule</code></div>
+<div class="copybox">
+<span class="lbl">H1</span><p><strong>Meetup #12 agenda</strong></p>
+<p>Saturday 16 January 2027 at The Lattice Hall (fictional venue), Wuse II, Abuja. All times are West Africa Time (WAT, UTC+1). Doors open at 10:00.</p>
+<p><em>Then the Code Block with the table (Deliverable 3).</em></p>
+<p>Below the table: Talks are recorded and captioned. Lightning talks are five minutes each with no Q&amp;A, so save your questions for the open session at 13:30. Link: <strong>Register for Meetup #12</strong> → /register</p>
+</div>
+
+<div class="page-h"><h3>Talks</h3><code>/talks</code></div>
+<div class="copybox">
+<span class="lbl">H1</span><p><strong>Talks</strong></p>
+<p>Recordings from past meetups. Every video has captions and a full transcript underneath.</p>
+<div class="note">Your fictional speakers don't have real videos. <strong>Record these two transcripts yourself</strong> (a 2–3 minute screen recording or talking-head video), upload them to YouTube as Unlisted, and add edited captions in YouTube Studio. That way the transcript matches the audio exactly, which your testing will verify. Describe anything important that's on screen out loud. That covers 1.2.5 Audio Description without a separate audio track.</div>
+<span class="lbl">H2</span><p><strong>Accessible forms without a framework</strong></p>
+<p>Chiamaka Obi · Meetup #11 · 3 minutes</p>
+<p><em>Video block</em></p>
+<span class="lbl">H3</span><p><strong>Transcript: Accessible forms without a framework</strong></p>
+<p><strong>Chiamaka Obi:</strong> Hi everyone. I'm Chiamaka, and I want to show you that an accessible form needs less code than you think, not more.</p>
+<p>On screen is a sign-up form with three fields: name, email and phone. The first rule is that every field needs a real label element, connected with the "for" attribute. A placeholder isn't a label. It disappears as soon as you type, and some screen readers skip it.</p>
+<p>Second, tell people what's required before they start. I mark required fields with the word "required" inside the label, and I add the required attribute so assistive technology announces it too.</p>
+<p>Third, errors. When I submit this form empty, watch what happens. Focus moves to a summary at the top that lists each problem as a link. Each field also gets its own message, connected with aria-describedby, so a screen reader reads the error together with the label.</p>
+<p>Finally, autocomplete. Adding autocomplete="email" or autocomplete="tel" lets the browser fill fields in, which helps everyone, especially people with motor or memory impairments.</p>
+<p>That's it: labels, required states, connected errors and autocomplete. No framework needed. Thank you.</p>
+<span class="lbl">H2</span><p><strong>Offline-first apps for low-bandwidth users</strong></p>
+<p>Ifeoluwa Adeyemi · Meetup #11 · 3 minutes</p>
+<p><em>Video block</em></p>
+<span class="lbl">H3</span><p><strong>Transcript: Offline-first apps for low-bandwidth users</strong></p>
+<p><strong>Ifeoluwa Adeyemi:</strong> Good afternoon. I'm Ifeoluwa. Let's talk about the user on a slow connection, which, if we're honest, is most of our users some of the time.</p>
+<p>On screen is a simple diagram. On the left is the phone, in the middle a local database, and on the right the server. The idea of offline-first is that the app reads and writes to the local database first, and syncs with the server whenever it can.</p>
+<p>Three practical tips. One: cache your app shell with a service worker, so the interface loads even with no signal. Two: queue user actions. If someone submits a form offline, save it locally, show "Saved, will send when you're back online", and retry later. Three: keep payloads small. Compress images, and send only the fields that changed.</p>
+<p>The most important part is honesty in the interface. Always show whether data is synced, and never let a spinner run forever.</p>
+<p>Build for the bus ride through a weak signal, and your app will be faster for everyone. Thank you.</p>
+</div>
+
+<div class="page-h"><h3>Speakers</h3><code>/speakers</code></div>
+<div class="copybox">
+<span class="lbl">H1</span><p><strong>Speakers for Meetup #12</strong></p>
+<p>All speakers on this concept site are fictional. Any resemblance to real people is coincidental.</p>
+<div class="note">Don't use photos of real people, including AI-generated faces that could pass as real. Use initials in a coloured circle, or simple abstract illustrations. They're decorative because the name is in the heading, so leave their alt text empty.</div>
+<span class="lbl">H2</span><p><strong>Chiamaka Obi</strong></p>
+<p>Frontend engineer · Talk: Accessible forms without a framework</p>
+<p>Chiamaka builds public-facing web forms for a fintech in Abuja and has spent five years convincing teams that accessibility is part of "done". She runs a monthly study group on WCAG and writes plain HTML whenever she can get away with it.</p>
+<span class="lbl">H2</span><p><strong>Ifeoluwa Adeyemi</strong></p>
+<p>Mobile engineer · Talk: Offline-first apps for low-bandwidth users</p>
+<p>Ifeoluwa leads mobile development for an agriculture app used by farmers across the North Central region, where a stable connection is never guaranteed. He specialises in sync, caching and keeping app size small.</p>
+<span class="lbl">H2</span><p><strong>Musa Danjuma</strong></p>
+<p>DevOps engineer · Lightning talk: CI pipelines on a tight budget</p>
+<p>Musa looks after build and deployment pipelines for three start-ups at once. He's happiest when a test suite runs in under five minutes and the cloud bill goes down.</p>
+<span class="lbl">H2</span><p><strong>Hauwa Bello</strong></p>
+<p>Product designer · Lightning talk: Testing screen reader support in Hausa and Yoruba</p>
+<p>Hauwa designs services for multilingual users and researches how screen readers pronounce Nigerian languages. She'll share a simple testing routine and the surprising results from her last project.</p>
+</div>
+
+<div class="page-h"><h3>Register</h3><code>/register</code></div>
+<div class="copybox">
+<span class="lbl">H1</span><p><strong>Register for Meetup #12</strong></p>
+<p>Saturday 16 January 2027, 10:00 to 14:00 WAT, at The Lattice Hall (fictional venue), Wuse II, Abuja. Registration is free and takes about a minute.</p>
+<p>All fields are required unless they're marked optional. Before you register, please read our <strong>Code of Conduct</strong> (link → /code-of-conduct).</p>
+<p><em>This is a demo form on a concept site. Please don't enter real personal details beyond your name and email.</em></p>
+<span class="lbl">Form fields (Form block)</span>
+<table class="stack">
+<thead><tr><th>Field type</th><th>Label</th><th>Required</th><th>Description / options</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td>Name (sub-labels First name, Last name)</td><td>Yes</td><td></td></tr>
+<tr><td>Email</td><td>Email address</td><td>Yes</td><td>We'll only use this to send your ticket.</td></tr>
+<tr><td>Dropdown</td><td>Which best describes you?</td><td>Yes</td><td>Student · Developer · Designer · Data or analytics · Product or project manager · Other</td></tr>
+<tr><td>Checkbox</td><td>Which sessions are you most interested in? (optional)</td><td>No</td><td>Accessible forms · Offline-first apps · CI on a budget · Screen readers in Hausa and Yoruba</td></tr>
+<tr><td>Text area</td><td>Access requirements (optional)</td><td>No</td><td>For example: step-free access, a reserved seat near the captions screen, or dietary needs.</td></tr>
+<tr><td>Checkbox (single option)</td><td>Code of Conduct</td><td>Yes</td><td>Option text: I have read and will follow the Code of Conduct</td></tr>
+</tbody></table>
+<span class="lbl">Submit button</span><p>Register</p>
+<span class="lbl">Post-submit message</span><p>Thank you, you're registered for Meetup #12. Because this is a concept site, no ticket will be emailed and no real event will take place.</p>
+</div>
+
+<div class="page-h"><h3>Code of Conduct</h3><code>/code-of-conduct</code></div>
+<div class="copybox">
+<span class="lbl">H1</span><p><strong>Code of Conduct</strong></p>
+<p>Abuja Dev Meetup is a concept organisation, but this Code of Conduct is written the way a real one should be. It applies to everyone at our events and in our online spaces: attendees, speakers, volunteers and organisers.</p>
+<span class="lbl">H2</span><p><strong>Our commitment</strong></p>
+<p>We want every meetup to be welcoming, safe and useful for everyone, whatever their gender, age, disability, ethnicity, religion, language, appearance, experience level or background.</p>
+<span class="lbl">H2</span><p><strong>Expected behaviour</strong></p>
+<ul><li>Be kind and patient, especially with people who are new to tech.</li><li>Listen. Let speakers and other attendees finish.</li><li>Respect people's access needs, pronouns and boundaries.</li><li>Ask before taking photos of people, and respect a "no".</li></ul>
+<span class="lbl">H2</span><p><strong>Unacceptable behaviour</strong></p>
+<ul><li>Harassment, intimidation or discrimination of any kind</li><li>Offensive comments or jokes, in talks, chat or conversation</li><li>Unwelcome physical contact or sexual attention</li><li>Sharing someone's personal information without their consent</li><li>Disrupting talks or events</li></ul>
+<span class="lbl">H2</span><p><strong>How to report</strong></p>
+<p>If you experience or see something that breaks this Code, tell us. You can:</p>
+<ul><li>speak to any organiser wearing a green lanyard</li><li>email <strong>conduct@example.com</strong> (replace with an address you control)</li></ul>
+<p>Reports are read by two organisers who aren't involved in the incident. We'll reply within 48 hours and keep your report confidential. You can report anonymously, and you don't need proof.</p>
+<span class="lbl">H2</span><p><strong>What happens next</strong></p>
+<p>Organisers may warn the person, ask them to leave the event, or ban them from future meetups. We'll tell you what we decided, as far as privacy allows.</p>
+<span class="lbl">H2</span><p><strong>Accessibility statement</strong></p>
+<p>This site aims to meet WCAG 2.2 level AA. It was tested with automated tools, keyboard-only navigation, NVDA with Firefox, and VoiceOver with iOS Safari. Known issues are listed in the project case study. If something doesn't work for you, email conduct@example.com.</p>
+</div>
+</div></section>
+
+<!-- ================= 3 ================= -->
+<section class="part band" id="code"><div class="wrap">
+<span class="num">Deliverable 3</span>
+<h2>All code, commented and ready to paste</h2>
+<p class="lead">Five pieces. Each card says exactly where it goes. All of it runs in the browser. No server-side code is used or needed.</p>
+<div class="note"><strong>Before you paste:</strong> Squarespace doesn't always run injected scripts inside the editor preview. Test every script on the live site in a private window while logged out. Code Injection is a paid-plan feature that's included in the trial. <span class="check">Check</span> that it's unlocked on your trial before you rely on it.</div>
+
+<h3>3.1 Custom CSS (focus ring, link underlines, reduced motion)</h3>
+<div class="code"><div class="codehead"><strong>Where: Pages panel → Website Tools → Custom CSS</strong><button class="copy" type="button">Copy</button></div><pre><code>/* =============================================================
+   Abuja Dev Meetup (concept) - site-wide accessibility CSS
+   WHERE: Custom CSS panel (see build step 3).
+   Squarespace runs this panel through a LESS compiler, so this
+   file sticks to plain CSS. The schedule table's CSS lives in its
+   own Code Block for that reason (it uses newer syntax).
+   ============================================================= */
+
+/* 1) FOCUS INDICATOR - WCAG 2.4.7 Focus Visible, 1.4.11 Non-text Contrast
+   Two-tone ring: a 2px yellow band (#FFC845) right against the element,
+   then a 3px near-black outline (#14171C) outside it.
+   - On light sections the black ring touches the background: 17.96:1 / 15.82:1
+   - On dark sections the yellow band does: 8.12:1 on #163A2B, 11.63:1 on #14171C
+   - On green Accent buttons the yellow band gives 4.28:1
+   So at least one band clears 3:1 whatever the section theme, and we
+   don't depend on Squarespace's section-theme class names.
+   !important is needed because template button styles set their own outline/box-shadow. */
+:focus-visible {
+  outline: 3px solid #14171C !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px #FFC845 !important;
+}
+
+/* 2) LINKS IN BODY TEXT ARE UNDERLINED - WCAG 1.4.1 Use of Color
+   The Accent green vs body text is only 2.72:1, so colour alone can't
+   identify a link. Selector covers 7.1 text blocks; check it in DevTools. */
+.sqs-html-content a,
+.sqs-block-html a {
+  text-decoration: underline !important;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 0.08em;
+}
+
+/* 3) REDUCED MOTION - WCAG 2.3.3 (AAA) and good practice for 2.2.2
+   Users who ask the OS for less motion get no animation at all.
+   7.1 "Site Styles &gt; Animations" hides elements and reveals them with
+   classes like .preFade/.fadeIn, .preSlide/.slideIn, .preScale, .preClip,
+   .preFlex. If we only killed the animation, elements could stay hidden
+   (opacity 0), so we also force their end state.
+   These class names come from 7.1's markup; confirm them in DevTools
+   (Elements panel, search "pre") on your template. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .preFade, .preSlide, .preScale, .preClip, .preFlex,
+  [data-animation-role] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  html { scroll-behavior: auto !important; }
+}
+
+/* 4) TEXT SPACING SAFETY - WCAG 1.4.12
+   Fixed heights on text containers clip text when users apply custom
+   spacing. Fluid Engine sizes blocks by rows; this lets text grow. */
+.sqs-html-content { overflow: visible !important; }
+</code></pre></div>
+<p><span class="check">Check</span> In older dashboards Custom CSS was at <strong>Design → Custom CSS</strong>. Search for "Custom CSS" in the panel if neither path matches.</p>
+<div class="why"><strong>Defend it:</strong> <code>:focus-visible</code> shows the ring for keyboard users without ringing every mouse click, so nobody's tempted to remove it. The two-tone ring is theme-agnostic: I don't need to know which section theme a button sits in. Reduced motion is honoured instead of forced off: users who want animation keep it. I chose 0.01ms over <code>none</code> because some templates wait for <code>animationend</code> events before they reveal content, and an animation that never runs could leave content hidden.</div>
+
+<h3>3.2 Header Code Injection (skip link)</h3>
+<div class="code"><div class="codehead"><strong>Where: Settings → Advanced → Code Injection → Header</strong><button class="copy" type="button">Copy</button></div><pre><code>&lt;!-- =============================================================
+     Abuja Dev Meetup (concept) - HEADER Code Injection (site-wide)
+     WHERE: Code Injection &gt; Header (see build step 3)
+     WHAT:  a "Skip to main content" link, shown only on keyboard focus.
+     WHY a script and not a plain &lt;a&gt; here: the Header box is injected
+     into &lt;head&gt;. A raw &lt;a&gt; in &lt;head&gt; is a parse error that makes the
+     browser close &lt;head&gt; early and pull everything after it into
+     &lt;body&gt;. So we create the link and insert it as the first child of
+     &lt;body&gt; once the DOM is ready.
+     ============================================================= --&gt;
+&lt;style&gt;
+  /* Hidden above the viewport until it receives keyboard focus.
+     transform keeps it focusable (display:none would not). */
+  .adm-skip {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 2147483647;            /* above the sticky header */
+    padding: 12px 16px;
+    background: #14171C;            /* white on #14171C = 17.96:1 */
+    color: #FFFFFF !important;
+    font-weight: 700;
+    text-decoration: underline;
+    border-radius: 4px;
+    transform: translateY(-300%);
+  }
+  .adm-skip:focus-visible,
+  .adm-skip:focus { transform: none; }
+
+  /* The skip target gets tabindex="-1" so it can take focus; it is not
+     a control, so it shouldn't draw a ring around the whole page. */
+  main[tabindex="-1"]:focus,
+  main[tabindex="-1"]:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+&lt;/style&gt;
+&lt;script&gt;
+document.addEventListener('DOMContentLoaded', function () {
+  // 7.1 wraps page content in &lt;main id="page"&gt;. Fall back to any &lt;main&gt;.
+  var main = document.getElementById('page') || document.querySelector('main');
+  if (!main) return;
+  if (!main.id) main.id = 'adm-main';
+
+  // Recent 7.1 templates may already print their own "Skip to Content"
+  // link. Reuse it instead of adding a second one (two identical
+  // links is noise for screen reader users).
+  var skip = null;
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    if (!skip &amp;&amp; /skip/i.test(a.textContent)) skip = a;
+  });
+  if (!skip) {
+    skip = document.createElement('a');
+    skip.textContent = 'Skip to main content';
+    document.body.insertBefore(skip, document.body.firstChild);
+  }
+  skip.classList.add('adm-skip');
+  skip.setAttribute('href', '#' + main.id);
+
+  // Move focus, not just scroll. Without this, some browsers scroll to
+  // the target but the next Tab goes back to the header.
+  skip.addEventListener('click', function (e) {
+    var target = document.getElementById(main.id) || document.querySelector('main');
+    if (!target) return;
+    e.preventDefault();
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus();
+    target.scrollIntoView();
+  });
+});
+&lt;/script&gt;</code></pre></div>
+<p><span class="check">Check</span> Newer dashboards may show this as <strong>Settings → Developer Tools → Code Injection</strong>. Search "Code Injection" if the path differs. 7.1's <code>&lt;main id="page"&gt;</code> wrapper is from current markup: confirm it in DevTools, though the script falls back to any <code>&lt;main&gt;</code>.</p>
+<div class="why"><strong>Defend it:</strong> 2.4.1 Bypass Blocks. The link is the first focusable element, so one Tab shows it and Enter skips the header. Focus is moved explicitly to <code>&lt;main&gt;</code> (with <code>tabindex="-1"</code>) because simply following the in-page link doesn't reliably move the sequential focus point in every browser. If the template already prints its own skip link, the script restyles and reuses it rather than adding a duplicate.</div>
+
+<h3>3.3 Footer Code Injection (social links, video titles, autocomplete)</h3>
+<div class="code"><div class="codehead"><strong>Where: Settings → Advanced → Code Injection → Footer</strong><button class="copy" type="button">Copy</button></div><pre><code>&lt;!-- =============================================================
+     Abuja Dev Meetup (concept) - FOOTER Code Injection (site-wide)
+     WHERE: Code Injection &gt; Footer (see build step 3)
+     WHAT:
+       1. Icon-only social links get an aria-label from their href domain;
+          their SVGs get aria-hidden="true" + focusable="false".
+       2. YouTube/Vimeo iframes get a descriptive title attribute.
+       3. Form fields get autocomplete tokens (WCAG 1.3.5).
+     HOW IT SURVIVES PAGE CHANGES: a MutationObserver re-runs the fixes
+     whenever nodes are added. See the explanation on the build page.
+     All fixes are idempotent (marked with data-adm-* attributes), so
+     re-running them is cheap and safe.
+     ============================================================= --&gt;
+&lt;script&gt;
+(function () {
+  'use strict';
+
+  /* ---------- CONFIG: edit these ---------- */
+  var ORG = 'Abuja Dev Meetup';
+
+  // Domain -&gt; readable service name.
+  var SOCIAL_NAMES = {
+    'x.com': 'X', 'twitter.com': 'X', 'linkedin.com': 'LinkedIn',
+    'github.com': 'GitHub', 'instagram.com': 'Instagram',
+    'youtube.com': 'YouTube', 'facebook.com': 'Facebook',
+    'meetup.com': 'Meetup', 'discord.gg': 'Discord', 'discord.com': 'Discord',
+    'tiktok.com': 'TikTok', 'mastodon.social': 'Mastodon', 'threads.net': 'Threads'
+  };
+
+  // YouTube video ID -&gt; iframe title. The ID is the 11 characters after
+  // "watch?v=" or "youtu.be/" in your video URL.
+  var VIDEO_TITLES = {
+    'REPLACE_ID_1': 'Video: Accessible forms without a framework, talk by Chiamaka Obi',
+    'REPLACE_ID_2': 'Video: Offline-first apps for low-bandwidth users, talk by Ifeoluwa Adeyemi'
+  };
+
+  // Label text -&gt; autocomplete token. First match wins, so specific
+  // patterns ("first name") come before general ones ("name").
+  var AUTOCOMPLETE_RULES = [
+    [/first\s*name|given\s*name/i, 'given-name'],
+    [/last\s*name|surname|family\s*name/i, 'family-name'],
+    [/^\s*(full\s*)?name\b/i, 'name'],
+    [/e-?mail/i, 'email'],
+    [/phone|mobile|telephone/i, 'tel'],
+    [/company|organi[sz]ation|employer/i, 'organization'],
+    [/job\s*title/i, 'organization-title']
+  ];
+  /* ---------- end config ---------- */
+
+  function hostOf(href) {
+    try { return new URL(href, location.href).hostname.replace(/^www\./, ''); }
+    catch (e) { return ''; }
+  }
+
+  function serviceName(host) {
+    for (var d in SOCIAL_NAMES) {
+      if (host === d || host.slice(-(d.length + 1)) === '.' + d) return SOCIAL_NAMES[d];
+    }
+    return host; // unknown domain: the domain itself is still better than nothing
+  }
+
+  // Text a screen reader would get from the link's content, ignoring SVGs
+  // and images with empty alt.
+  function textContentOf(a) {
+    var c = a.cloneNode(true);
+    c.querySelectorAll('svg, img[alt=""], img:not([alt])').forEach(function (n) { n.remove(); });
+    var imgAlt = '';
+    c.querySelectorAll('img[alt]').forEach(function (i) { imgAlt += i.alt; });
+    return (c.textContent + imgAlt).trim();
+  }
+
+  /* 1. Icon-only social links */
+  function fixSocialLinks() {
+    document.querySelectorAll('a[href]:not([data-adm-social])').forEach(function (a) {
+      if (!a.querySelector('svg, img')) return;            // not an icon link
+      if (textContentOf(a)) return;                         // already has text
+      var host = hostOf(a.href);
+      if (!host || host === location.hostname) return;      // only external links
+
+      var existing = (a.getAttribute('aria-label') || '').trim();
+      if (!existing) {
+        var label = ORG + ' on ' + serviceName(host);
+        if (a.target === '_blank') label += ' (opens in a new tab)';
+        a.setAttribute('aria-label', label);
+      }
+      // Hide the icon itself so it isn't announced as "image" or read twice.
+      a.querySelectorAll('svg').forEach(function (s) {
+        s.setAttribute('aria-hidden', 'true');
+        s.setAttribute('focusable', 'false');               // old IE/Edge tab stop
+      });
+      a.setAttribute('data-adm-social', '1');
+    });
+  }
+
+  /* 2. Video iframe titles - WCAG 4.1.2 Name, Role, Value (frames need a name) */
+  var GENERIC_TITLE = /^(youtube( video player)?|vimeo|video|embedded content)?$/i;
+  function fixVideoFrames() {
+    document.querySelectorAll('iframe:not([data-adm-title])').forEach(function (f) {
+      var src = f.getAttribute('src') || f.getAttribute('data-src') || '';
+      if (!/youtube(-nocookie)?\.com|youtu\.be|vimeo\.com/i.test(src)) return; // not loaded yet, or not a video
+      var m = src.match(/(?:embed\/|v=|youtu\.be\/)([\w-]{11})/);
+      var mapped = m &amp;&amp; VIDEO_TITLES[m[1]];
+      var current = (f.getAttribute('title') || '').trim();
+      if (mapped) {
+        f.setAttribute('title', mapped);
+      } else if (GENERIC_TITLE.test(current)) {
+        f.setAttribute('title', 'Embedded video' + (current ? ' (' + current + ')' : ''));
+      } else if (!/^video:/i.test(current)) {
+        f.setAttribute('title', 'Video: ' + current);       // oEmbed title, made explicit
+      }
+      f.setAttribute('data-adm-title', '1');
+    });
+  }
+
+  /* 3. Autocomplete tokens - WCAG 1.3.5 Identify Input Purpose */
+  function labelOf(el) {
+    if (el.labels &amp;&amp; el.labels.length) return el.labels[0].textContent;
+    var ids = el.getAttribute('aria-labelledby');
+    if (ids) {
+      return ids.split(/\s+/).map(function (id) {
+        var n = document.getElementById(id); return n ? n.textContent : '';
+      }).join(' ');
+    }
+    return el.getAttribute('aria-label') || el.getAttribute('placeholder') || el.name || '';
+  }
+  function fixAutocomplete() {
+    document.querySelectorAll('form input:not([data-adm-ac]), form textarea:not([data-adm-ac])').forEach(function (el) {
+      el.setAttribute('data-adm-ac', '1');
+      var ac = el.getAttribute('autocomplete');
+      if (ac &amp;&amp; ac !== 'off' &amp;&amp; ac !== 'on') return;        // respect a real token already set
+      if (/^(hidden|checkbox|radio|submit|button|file|range|color)$/i.test(el.type)) return;
+      if (el.type === 'email') { el.setAttribute('autocomplete', 'email'); return; }
+      if (el.type === 'tel')   { el.setAttribute('autocomplete', 'tel');   return; }
+      var text = labelOf(el);
+      for (var i = 0; i &lt; AUTOCOMPLETE_RULES.length; i++) {
+        if (AUTOCOMPLETE_RULES[i][0].test(text)) {
+          el.setAttribute('autocomplete', AUTOCOMPLETE_RULES[i][1]);
+          return;
+        }
+      }
+    });
+  }
+
+  function runAll() {
+    fixSocialLinks();
+    fixVideoFrames();
+    fixAutocomplete();
+  }
+
+  // Batch bursts of DOM changes into one pass per animation frame.
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; runAll(); });
+  }
+
+  runAll();
+  var admObserver = new MutationObserver(schedule);
+  admObserver.observe(document.body, {
+    childList: true,          // new blocks, lazy-loaded iframes, swapped page content
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['src']  // lazy iframes that get src set later
+  });
+  // Back/forward cache restores don't fire DOMContentLoaded.
+  window.addEventListener('pageshow', runAll);
+})();
+&lt;/script&gt;</code></pre></div>
+<p>After your videos are uploaded, replace <code>REPLACE_ID_1</code> and <code>REPLACE_ID_2</code> with their YouTube IDs.</p>
+<div class="why"><strong>Defend the AJAX choice: why a MutationObserver.</strong>
+<ul>
+<li><strong>It doesn't depend on undocumented events.</strong> 7.0 templates fired events like <code>mercury:load</code> on AJAX navigation, but that was never a supported public API, and I can't confirm 7.1 fires an equivalent page-load event on every template. A script tied to a private event can break silently after a platform update.</li>
+<li><strong>It handles more than page navigation.</strong> Video blocks can insert the YouTube iframe late (after a thumbnail, or lazy-loaded), and form and gallery blocks render after the footer script runs. Watching for added nodes, and for <code>src</code> changes, catches all of these cases with one mechanism.</li>
+<li><strong>It works the same whether or not navigation is AJAX.</strong> On a full page load the first <code>runAll()</code> does the work. On a partial content swap, the observer does.</li>
+<li><strong>It's cheap.</strong> Changes are batched into one pass per animation frame, and each element is marked with a <code>data-adm-*</code> attribute so it's never processed twice. Observing only <code>src</code> attribute changes means our own <code>aria-label</code> and <code>title</code> writes can't trigger the observer, so there's no infinite loop.</li>
+<li><strong>The trade-off:</strong> there's a brief moment between a node appearing and the next animation frame when it's unpatched. A screen reader user would almost never reach it in that time, but I'd mention it.</li>
+</ul></div>
+<div class="why"><strong>Defend the fixes:</strong> an icon-only link with no name fails 2.4.4 Link Purpose and 4.1.2 Name, Role, Value. A label built from the href ("Abuja Dev Meetup on LinkedIn") is always accurate, even if someone changes the icon. <code>aria-hidden</code> on the SVG stops screen readers announcing "image" or reading SVG <code>&lt;title&gt;</code> text twice. Frames need an accessible name (4.1.2), and "YouTube video player" doesn't tell you which video it is. An existing non-empty <code>aria-label</code> is never overwritten.</div>
+
+<h4>Autocomplete enhancement: its limits</h4>
+<ul>
+<li><strong>It guesses from label text.</strong> If you rename a label to something the patterns don't match, no token is added. The token list is in config, and I check it with DevTools after any form edit.</li>
+<li><strong>It can't fix what's not in the DOM.</strong> If Squarespace renders the form in a way that re-creates inputs (for example on validation), the observer re-applies the tokens. But if inputs are ever inside an iframe or shadow DOM, this script can't reach them.</li>
+<li><strong>Autocomplete is a hint, not a guarantee.</strong> Browsers and password managers decide whether to offer a fill. 1.3.5 requires the purpose to be programmatically identifiable, which the attribute does, but fill behaviour varies.</li>
+<li><strong>It fixes one criterion only.</strong> It doesn't change how Squarespace labels fields, announces required state or reports errors. Those must be tested, and any failures recorded as platform limits.</li>
+<li><strong>It needs JavaScript.</strong> Without JS the form still works, just without the tokens (progressive enhancement).</li>
+</ul>
+
+<h3>3.4 Schedule table (Code Block)</h3>
+<div class="code"><div class="codehead"><strong>Where: Schedule page → Code Block (Display Source off)</strong><button class="copy" type="button">Copy</button></div><pre><code>&lt;!-- =============================================================
+     Meetup #12 agenda - paste into a Code Block on /schedule
+     Code Block settings: Display Source OFF (so it renders as HTML).
+     WCAG: 1.3.1 Info and Relationships, 1.4.10 Reflow.
+     Explicit ARIA roles on the table parts: when CSS changes a table's
+     display value, some browsers (WebKit and Chromium historically)
+     drop its table semantics. Restating the roles keeps the header
+     associations for screen readers in the stacked-card layout.
+     ============================================================= --&gt;
+&lt;style&gt;
+  .adm-schedule { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
+  .adm-schedule caption { text-align: left; font-weight: 700; font-size: 1.2rem; padding: 0 0 12px; }
+  .adm-schedule th,
+  .adm-schedule td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid currentColor; }
+  .adm-schedule thead th { border-bottom-width: 2px; }
+  .adm-schedule time,
+  .adm-schedule .adm-nowrap { white-space: nowrap; }
+
+  /* Under 600px: each row becomes a card. No horizontal scrolling. */
+  @media (max-width: 599.98px) {
+    .adm-schedule,
+    .adm-schedule caption,
+    .adm-schedule tbody,
+    .adm-schedule tr,
+    .adm-schedule th,
+    .adm-schedule td { display: block; }
+
+    /* Visually hidden, NOT display:none: the column headers must stay
+       in the accessibility tree so cells keep their header association. */
+    .adm-schedule thead {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+    }
+    .adm-schedule tr { border: 1px solid currentColor; border-radius: 6px; padding: 8px 14px; margin: 0 0 14px; }
+    .adm-schedule th[scope="row"] { padding: 6px 0 8px; font-size: 1.1rem; }
+    .adm-schedule td { border: 0; padding: 3px 0; }
+
+    /* Visible label for sighted users. The "/ ''" form gives the generated
+       text an empty alternative so screen readers don't read the header
+       twice; browsers that don't support it keep the line above. */
+    .adm-schedule td::before { content: attr(data-label) ": "; font-weight: 700; }
+    .adm-schedule td::before { content: attr(data-label) ": " / ""; }
+  }
+&lt;/style&gt;
+
+&lt;table class="adm-schedule" role="table"&gt;
+  &lt;caption&gt;Agenda for Meetup #12, Saturday 16 January 2027, 10:00 to 14:00 West Africa Time (concept event)&lt;/caption&gt;
+  &lt;thead role="rowgroup"&gt;
+    &lt;tr role="row"&gt;
+      &lt;th role="columnheader" scope="col"&gt;Session&lt;/th&gt;
+      &lt;th role="columnheader" scope="col"&gt;Time&lt;/th&gt;
+      &lt;th role="columnheader" scope="col"&gt;Speaker&lt;/th&gt;
+      &lt;th role="columnheader" scope="col"&gt;Room&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody role="rowgroup"&gt;
+    &lt;tr role="row"&gt;
+      &lt;th role="rowheader" scope="row"&gt;Arrival, check-in and coffee&lt;/th&gt;
+      &lt;td role="cell" data-label="Time"&gt;&lt;time datetime="2027-01-16T10:00+01:00"&gt;10:00&lt;/time&gt; to &lt;time datetime="2027-01-16T10:30+01:00"&gt;10:30&lt;/time&gt;&lt;/td&gt;
+      &lt;td role="cell" data-label="Speaker"&gt;Organising team&lt;/td&gt;
+      &lt;td role="cell" data-label="Room"&gt;Lobby&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr role="row"&gt;
+      &lt;th role="rowheader" scope="row"&gt;Welcome and community notes&lt;/th&gt;
+      &lt;td role="cell" data-label="Time"&gt;&lt;time datetime="2027-01-16T10:30+01:00"&gt;10:30&lt;/time&gt; to &lt;time datetime="2027-01-16T10:40+01:00"&gt;10:40&lt;/time&gt;&lt;/td&gt;
+      &lt;td role="cell" data-label="Speaker"&gt;Organising team&lt;/td&gt;
+      &lt;td role="cell" data-label="Room"&gt;Main hall&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr role="row"&gt;
+      &lt;th role="rowheader" scope="row"&gt;Talk: Accessible forms without a framework&lt;/th&gt;
+      &lt;td role="cell" data-label="Time"&gt;&lt;time datetime="2027-01-16T10:40+01:00"&gt;10:40&lt;/time&gt; to &lt;time datetime="2027-01-16T11:20+01:00"&gt;11:20&lt;/time&gt;&lt;/td&gt;
+      &lt;td role="cell" data-label="Speaker"&gt;Chiamaka Obi&lt;/td&gt;
+      &lt;td role="cell" data-label="Room"&gt;Main hall&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr role="row"&gt;
+      &lt;th role="rowheader" scope="row"&gt;Break&lt;/th&gt;
+      &lt;td role="cell" data-label="Time"&gt;&lt;time datetime="2027-01-16T11:20+01:00"&gt;11:20&lt;/time&gt; to &lt;time datetime="2027-01-16T11:35+01:00"&gt;11:35&lt;/time&gt;&lt;/td&gt;
+      &lt;td role="cell" data-label="Speaker"&gt;None&lt;/td&gt;
+      &lt;td role="cell" data-label="Room"&gt;Lobby&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr role="row"&gt;
+      &lt;th role="rowheader" scope="row"&gt;Talk: Offline-first apps for low-bandwidth users&lt;/th&gt;
+      &lt;td role="cell" data-label="Time"&gt;&lt;time datetime="2027-01-16T11:35+01:00"&gt;11:35&lt;/time&gt; to &lt;time datetime="2027-01-16T12:15+01:00"&gt;12:15&lt;/time&gt;&lt;/td&gt;
+      &lt;td role="cell" data-label="Speaker"&gt;Ifeoluwa Adeyemi&lt;/td&gt;
+      &lt;td role="cell" data-label="Room"&gt;Main hall&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr role="row"&gt;
+      &lt;th role="rowheader" scope="row"&gt;Lightning talk: CI pipelines on a tight budget&lt;/th&gt;
+      &lt;td role="cell" data-label="Time"&gt;&lt;time datetime="2027-01-16T12:15+01:00"&gt;12:15&lt;/time&gt; to &lt;time datetime="2027-01-16T12:30+01:00"&gt;12:30&lt;/time&gt;&lt;/td&gt;
+      &lt;td role="cell" data-label="Speaker"&gt;Musa Danjuma&lt;/td&gt;
+      &lt;td role="cell" data-label="Room"&gt;Main hall&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr role="row"&gt;
+      &lt;th role="rowheader" scope="row"&gt;Lightning talk: Testing screen reader support in Hausa and Yoruba&lt;/th&gt;
+      &lt;td role="cell" data-label="Time"&gt;&lt;time datetime="2027-01-16T12:30+01:00"&gt;12:30&lt;/time&gt; to &lt;time datetime="2027-01-16T12:45+01:00"&gt;12:45&lt;/time&gt;&lt;/td&gt;
+      &lt;td role="cell" data-label="Speaker"&gt;Hauwa Bello&lt;/td&gt;
+      &lt;td role="cell" data-label="Room"&gt;Main hall&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr role="row"&gt;
+      &lt;th role="rowheader" scope="row"&gt;Lunch and networking&lt;/th&gt;
+      &lt;td role="cell" data-label="Time"&gt;&lt;time datetime="2027-01-16T12:45+01:00"&gt;12:45&lt;/time&gt; to &lt;time datetime="2027-01-16T13:30+01:00"&gt;13:30&lt;/time&gt;&lt;/td&gt;
+      &lt;td role="cell" data-label="Speaker"&gt;None&lt;/td&gt;
+      &lt;td role="cell" data-label="Room"&gt;Courtyard&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr role="row"&gt;
+      &lt;th role="rowheader" scope="row"&gt;Open Q&amp;amp;A with all speakers, then close&lt;/th&gt;
+      &lt;td role="cell" data-label="Time"&gt;&lt;time datetime="2027-01-16T13:30+01:00"&gt;13:30&lt;/time&gt; to &lt;time datetime="2027-01-16T14:00+01:00"&gt;14:00&lt;/time&gt;&lt;/td&gt;
+      &lt;td role="cell" data-label="Speaker"&gt;All speakers&lt;/td&gt;
+      &lt;td role="cell" data-label="Room"&gt;Main hall&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></div>
+<p><strong>Live preview.</strong> Narrow your browser window below 600px, or open this page on a phone, and the rows become cards.</p>
+<div class="preview"><!-- =============================================================
+     Meetup #12 agenda - paste into a Code Block on /schedule
+     Code Block settings: Display Source OFF (so it renders as HTML).
+     WCAG: 1.3.1 Info and Relationships, 1.4.10 Reflow.
+     Explicit ARIA roles on the table parts: when CSS changes a table's
+     display value, some browsers (WebKit and Chromium historically)
+     drop its table semantics. Restating the roles keeps the header
+     associations for screen readers in the stacked-card layout.
+     ============================================================= -->
+<style>
+  .adm-schedule { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
+  .adm-schedule caption { text-align: left; font-weight: 700; font-size: 1.2rem; padding: 0 0 12px; }
+  .adm-schedule th,
+  .adm-schedule td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid currentColor; }
+  .adm-schedule thead th { border-bottom-width: 2px; }
+  .adm-schedule time,
+  .adm-schedule .adm-nowrap { white-space: nowrap; }
+
+  /* Under 600px: each row becomes a card. No horizontal scrolling. */
+  @media (max-width: 599.98px) {
+    .adm-schedule,
+    .adm-schedule caption,
+    .adm-schedule tbody,
+    .adm-schedule tr,
+    .adm-schedule th,
+    .adm-schedule td { display: block; }
+
+    /* Visually hidden, NOT display:none: the column headers must stay
+       in the accessibility tree so cells keep their header association. */
+    .adm-schedule thead {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+    }
+    .adm-schedule tr { border: 1px solid currentColor; border-radius: 6px; padding: 8px 14px; margin: 0 0 14px; }
+    .adm-schedule th[scope="row"] { padding: 6px 0 8px; font-size: 1.1rem; }
+    .adm-schedule td { border: 0; padding: 3px 0; }
+
+    /* Visible label for sighted users. The "/ ''" form gives the generated
+       text an empty alternative so screen readers don't read the header
+       twice; browsers that don't support it keep the line above. */
+    .adm-schedule td::before { content: attr(data-label) ": "; font-weight: 700; }
+    .adm-schedule td::before { content: attr(data-label) ": " / ""; }
+  }
+</style>
+
+<table class="adm-schedule" role="table">
+  <caption>Agenda for Meetup #12, Saturday 16 January 2027, 10:00 to 14:00 West Africa Time (concept event)</caption>
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col">Session</th>
+      <th role="columnheader" scope="col">Time</th>
+      <th role="columnheader" scope="col">Speaker</th>
+      <th role="columnheader" scope="col">Room</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row">Arrival, check-in and coffee</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T10:00+01:00">10:00</time> to <time datetime="2027-01-16T10:30+01:00">10:30</time></td>
+      <td role="cell" data-label="Speaker">Organising team</td>
+      <td role="cell" data-label="Room">Lobby</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Welcome and community notes</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T10:30+01:00">10:30</time> to <time datetime="2027-01-16T10:40+01:00">10:40</time></td>
+      <td role="cell" data-label="Speaker">Organising team</td>
+      <td role="cell" data-label="Room">Main hall</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Talk: Accessible forms without a framework</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T10:40+01:00">10:40</time> to <time datetime="2027-01-16T11:20+01:00">11:20</time></td>
+      <td role="cell" data-label="Speaker">Chiamaka Obi</td>
+      <td role="cell" data-label="Room">Main hall</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Break</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T11:20+01:00">11:20</time> to <time datetime="2027-01-16T11:35+01:00">11:35</time></td>
+      <td role="cell" data-label="Speaker">None</td>
+      <td role="cell" data-label="Room">Lobby</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Talk: Offline-first apps for low-bandwidth users</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T11:35+01:00">11:35</time> to <time datetime="2027-01-16T12:15+01:00">12:15</time></td>
+      <td role="cell" data-label="Speaker">Ifeoluwa Adeyemi</td>
+      <td role="cell" data-label="Room">Main hall</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Lightning talk: CI pipelines on a tight budget</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T12:15+01:00">12:15</time> to <time datetime="2027-01-16T12:30+01:00">12:30</time></td>
+      <td role="cell" data-label="Speaker">Musa Danjuma</td>
+      <td role="cell" data-label="Room">Main hall</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Lightning talk: Testing screen reader support in Hausa and Yoruba</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T12:30+01:00">12:30</time> to <time datetime="2027-01-16T12:45+01:00">12:45</time></td>
+      <td role="cell" data-label="Speaker">Hauwa Bello</td>
+      <td role="cell" data-label="Room">Main hall</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Lunch and networking</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T12:45+01:00">12:45</time> to <time datetime="2027-01-16T13:30+01:00">13:30</time></td>
+      <td role="cell" data-label="Speaker">None</td>
+      <td role="cell" data-label="Room">Courtyard</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Open Q&amp;A with all speakers, then close</th>
+      <td role="cell" data-label="Time"><time datetime="2027-01-16T13:30+01:00">13:30</time> to <time datetime="2027-01-16T14:00+01:00">14:00</time></td>
+      <td role="cell" data-label="Speaker">All speakers</td>
+      <td role="cell" data-label="Room">Main hall</td>
+    </tr>
+  </tbody>
+</table></div>
+<div class="why"><strong>Defend it:</strong> <code>&lt;caption&gt;</code> names the table, so screen readers announce it before the user enters it. <code>scope="col"</code> and <code>scope="row"</code> let screen readers announce "Time, 10:40 to 11:20" and "Talk: Accessible forms..." as you move between cells (1.3.1). At 320 CSS px (400% zoom) the stacked layout needs no horizontal scrolling (1.4.10). Headers are hidden with clip, not <code>display:none</code>, so they stay in the accessibility tree. The explicit ARIA roles cover browsers that drop table semantics when <code>display</code> changes. Times say "to" instead of an en dash because some screen readers skip dashes. <code>&lt;time datetime&gt;</code> gives machine-readable times. The CSS sits in the block and not in Custom CSS because the LESS compiler may reject the <code>content: … / ""</code> syntax.</div>
+
+<h3>3.5 Event JSON-LD for Meetup #12</h3>
+<div class="code"><div class="codehead"><strong>Where: Home → Page settings (gear) → Advanced → Page Header Code Injection</strong><button class="copy" type="button">Copy</button></div><pre><code>&lt;!-- Event structured data for the NEXT meetup (#12).
+     WHERE: Home page &gt; Page settings (gear) &gt; Advanced &gt; Page Header Code Injection.
+     JSON allows no comments, so all notes live out here.
+     Replace YOUR-SITE with your site's domain before saving.
+     Remove "image" if you have no event image yet (it's recommended, not required). --&gt;
+&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Abuja Dev Meetup #12: Building for every user (concept event)",
+  "description": "Concept event created for a web accessibility portfolio project. Not a real event. A free monthly meetup for developers in Abuja with two talks, two lightning talks and an open Q&amp;A.",
+  "startDate": "2027-01-16T10:00:00+01:00",
+  "endDate": "2027-01-16T14:00:00+01:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "isAccessibleForFree": true,
+  "inLanguage": "en-NG",
+  "location": {
+    "@type": "Place",
+    "name": "The Lattice Hall (fictional venue)",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Wuse II",
+      "addressLocality": "Abuja",
+      "addressRegion": "Federal Capital Territory",
+      "addressCountry": "NG"
+    }
+  },
+  "image": ["https://YOUR-SITE/s/meetup-12.jpg"],
+  "organizer": {
+    "@type": "Organization",
+    "name": "Abuja Dev Meetup (concept)",
+    "url": "https://YOUR-SITE/"
+  },
+  "performer": [
+    { "@type": "Person", "name": "Chiamaka Obi" },
+    { "@type": "Person", "name": "Ifeoluwa Adeyemi" },
+    { "@type": "Person", "name": "Musa Danjuma" },
+    { "@type": "Person", "name": "Hauwa Bello" }
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "NGN",
+    "availability": "https://schema.org/InStock",
+    "validFrom": "2026-12-01T00:00:00+01:00",
+    "url": "https://YOUR-SITE/register"
+  }
+}
+&lt;/script&gt;</code></pre></div>
+<div class="why"><strong>Defend it:</strong> Event JSON-LD lets search engines understand the date, place and price. It's on the Home page because that page promotes the next event. Times carry the <code>+01:00</code> WAT offset so they're unambiguous. Because the event is fictional, the name and description say "concept event". That keeps the markup honest, since search engines' guidelines expect structured data to describe real content. Validate it with the Schema Markup Validator (validator.schema.org) and Google's Rich Results Test using the paste-code option. Squarespace may already output its own structured data for event item pages. <span class="check">Check</span> the Rich Results Test on an event item URL, and keep this block on Home only so you don't mark up the same event twice.</div>
+</div></section>
+
+<!-- ================= 4 ================= -->
+<section class="part band" id="build"><div class="wrap">
+<span class="num">Deliverable 4</span>
+<h2>Click-by-click build steps</h2>
+<p class="lead">In build order. Squarespace moves menus occasionally. Where a path is marked <span class="check">Check</span>, use the search field in the Website / Settings panel if it doesn't match.</p>
+
+<h3>Step 1: Start the trial and choose a template</h3>
+<ol class="steps">
+<li>Go to squarespace.com, choose <strong>Get started</strong>, and pick any 7.1 template with a simple layout. All 7.1 templates share the same features, so the choice is only a starting layout.</li>
+<li>Note the trial start date. The trial lasts 14 days. Leave enough time for testing and screenshots.</li>
+<li>In <strong>Settings → Business Information</strong> (<span class="check">Check</span>) or the site title field, set the site title to <em>Abuja Dev Meetup</em>.</li>
+<li>Set the site language to English (Nigeria) or English (UK) in <strong>Settings → Language &amp; Region</strong> (<span class="check">Check</span>). This sets <code>&lt;html lang&gt;</code> for 3.1.1 Language of Page.</li>
+<li>Delete the template's demo pages you won't use. In the Pages panel, hover over a page → trash icon. Deleted pages go to <strong>Recently Deleted</strong> for 30 days.</li>
+</ol>
+
+<h3>Step 2: Site Styles (colours, fonts, buttons, animations)</h3>
+<ol class="steps">
+<li>Open <strong>Site Styles</strong> (the paintbrush icon in the editor, or <strong>Design → Site Styles</strong> <span class="check">Check</span>).</li>
+<li><strong>Colors → Edit palette</strong>: enter the five hex values from Deliverable 1 in the Lightest 1, Lightest 2, Accent, Darkest 1 and Darkest 2 slots.</li>
+<li>Still in Colors, open the <strong>White</strong> theme → set background Lightest 1, headings Darkest 1, paragraphs Darkest 2, links Accent. Buttons: primary fill Accent with text Lightest 1; secondary fill Darkest 1 with text Lightest 1.</li>
+<li>Open the <strong>Light</strong> theme → background Lightest 2, same text, link and button settings as White.</li>
+<li>Open the <strong>Dark</strong> theme → background Darkest 1, headings and paragraphs Lightest 2, links Lightest 2. Primary button fill Lightest 2 with text Darkest 2. Make sure no text or link in this theme uses Accent (1.90:1).</li>
+<li>Open the <strong>Black</strong> theme → background Darkest 2, text Lightest 1, links Lightest 2, button fill Lightest 2 with text Darkest 2.</li>
+<li>Check the header and form colour settings inside each theme too. Form field borders should be Darkest 1 on light themes. Don't use placeholder text for instructions.</li>
+<li><strong>Fonts</strong>: Headings → Space Grotesk 700. Paragraphs → Atkinson Hyperlegible 400 (or the fallback). Buttons → Space Grotesk 500. Base paragraph size about 18px desktop, at least 16px mobile.</li>
+<li><strong>Animations</strong>: pick Fade or None. The reduced-motion CSS turns animation off for users who ask for it. If you pick an animation, test with reduced motion on as well as off.</li>
+<li><strong>Buttons</strong>: choose a shape with at least 44px height (medium or large size). This meets 2.5.8 Target Size, which needs 24px, with room to spare.</li>
+</ol>
+
+<h3>Step 3: Paste site-wide code</h3>
+<ol class="steps">
+<li><strong>Custom CSS:</strong> Pages panel → <strong>Website Tools → Custom CSS</strong> (<span class="check">Check</span>; older: Design → Custom CSS). Paste 3.1 → <strong>Save</strong>.</li>
+<li><strong>Header injection:</strong> <strong>Settings → Advanced → Code Injection</strong> (<span class="check">Check</span>; newer may be Settings → Developer Tools → Code Injection). Paste 3.2 into <strong>Header</strong>.</li>
+<li>In the same screen paste 3.3 into <strong>Footer</strong> → <strong>Save</strong>.</li>
+<li>Open the live site in a private window, press Tab once: the skip link should appear top-left. Press Enter, then Tab again: focus should land inside the page content, not the header.</li>
+</ol>
+
+<h3>Step 4: Header and footer</h3>
+<ol class="steps">
+<li>In the editor hover the header → <strong>Edit Site Header</strong> → <strong>Elements</strong> → turn on <strong>Button</strong>. Set text "Register", link /register. (Create the Register page first if the link picker needs it, or come back to this.)</li>
+<li>Turn on <strong>Social Links</strong> only if you have real accounts to link to (yours, or none). Add social profile URLs in <strong>Settings → Social Links</strong> (<span class="check">Check</span>). Empty links are worse than none.</li>
+<li>Footer: hover the footer → <strong>Edit Section</strong> → add a Text block with the footer copy and a link to /code-of-conduct. If you show social icons here, the footer script labels them.</li>
+<li>Optional announcement bar with the concept notice. <span class="check">Check</span> In 7.1 this is in the Pages panel under <strong>Website Tools → Announcement Bar</strong> in recent versions. If you can't find it, skip it: the notice is already in the hero and footer.</li>
+</ol>
+
+<h3>Step 5: Home page</h3>
+<ol class="steps">
+<li>Pages panel → open Home → <strong>Edit</strong>. Delete template sections you don't need (hover section → trash).</li>
+<li>Hero section: <strong>Add Section</strong> → choose a blank or simple text section → section <strong>Edit → Colors</strong> → Dark theme.</li>
+<li>Click <strong>Add Block → Text</strong>. Type the small concept line as Paragraph 3, then the H1 with the <strong>Heading 1</strong> style, then the intro paragraph.</li>
+<li><strong>Add Block → Button</strong> twice: "Register for Meetup #12" (Primary, → /register) and "See the Meetup #12 agenda" (Secondary, → /schedule). In Fluid Engine, place them in the reading order you want screen readers to follow: Fluid Engine's DOM order follows the grid position (top to bottom, then left to right), so check it with Tab after placing them.</li>
+<li>Add sections for Next meetup (White theme), About and Accessible by default (Light theme), and the CTA (Dark theme), with H2/H3 levels as written. Use the bulleted list button, not typed hyphens, for the access list.</li>
+<li>Images: if you add one, click it → <strong>Edit</strong> → find the <strong>Alt text</strong> field (<span class="check">Check</span>: in Fluid Engine image blocks it's in the image's edit panel; the caption field is a different thing). For a decorative image leave it empty and record in your case study what Squarespace outputs then.</li>
+<li>Gear icon on the Home page → <strong>Advanced → Page Header Code Injection</strong> → paste 3.5 (after replacing YOUR-SITE) → <strong>Save</strong>.</li>
+<li>Same settings panel → <strong>SEO</strong> → set the SEO title "Home · Abuja Dev Meetup (concept)" and a description.</li>
+</ol>
+
+<h3>Step 6: Events collection</h3>
+<ol class="steps">
+<li>Pages panel → <strong>+</strong> → <strong>Collections → Events</strong> (<span class="check">Check</span> wording). Name it "Events"; slug /events.</li>
+<li>Delete any sample events, then click <strong>+</strong> inside the Events page to add an event.</li>
+<li>For each of the three events: enter the <strong>Title</strong>; set <strong>start and end date/time</strong> (all 10:00–14:00); open the <strong>Location</strong> tab and enter the venue name and "Wuse II, Abuja" (don't add a real street address); write the excerpt in <strong>Options → Excerpt</strong>; type the body text into the event's content area.</li>
+<li>Check the site time zone in <strong>Settings → Language &amp; Region</strong> is Africa/Lagos, otherwise event times will be shifted.</li>
+<li>Thumbnail images: <span class="check">Check</span> whether event thumbnails let you set alt text in your version. If they don't, it's a "Squarespace wouldn't let me fix" item for your case study (1.1.1). Leaving thumbnails out is acceptable.</li>
+<li>Turn off the map preview if it adds an unlabelled map iframe, or record how it's announced.</li>
+<li>View the Events page: Meetup #11 should show as past once its date is gone (you can also switch between upcoming and past in the collection's layout settings <span class="check">Check</span>).</li>
+</ol>
+
+<h3>Step 7: Schedule page</h3>
+<ol class="steps">
+<li>Pages panel → <strong>+</strong> → <strong>Blank Page</strong> → name "Schedule", slug /schedule.</li>
+<li>Add Block → Text: H1 and intro.</li>
+<li>Add Block → <strong>Code</strong>. Clear the default contents, paste 3.4, and make sure <strong>Display Source</strong> is off. Stretch the block to full content width.</li>
+<li>Add the text below the table.</li>
+<li>Save, then check on the live site at 320px width (DevTools device mode, or 400% browser zoom on a 1280px window).</li>
+</ol>
+
+<h3>Step 8: Talks page</h3>
+<ol class="steps">
+<li>Record both talks from the transcripts, upload to YouTube as Unlisted, then in YouTube Studio → <strong>Subtitles</strong> edit the automatic captions until they match the transcript, and publish them.</li>
+<li>New Blank Page "Talks", slug /talks. Add the H1 and intro.</li>
+<li>Per talk: Text block (H2 + meta line) → <strong>Add Block → Video</strong> → paste the YouTube URL. In the Video block settings turn autoplay off (<span class="check">Check</span> the option exists on your version) → Text block with the H3 "Transcript" heading and transcript.</li>
+<li>Put the YouTube IDs into <code>VIDEO_TITLES</code> in the footer injection and save.</li>
+<li>Live site: in DevTools, inspect each iframe and confirm its <code>title</code> starts with "Video:".</li>
+</ol>
+
+<h3>Step 9: Speakers page</h3>
+<ol class="steps">
+<li>New Blank Page "Speakers", slug /speakers. Add the H1 and the fictional-people note.</li>
+<li>Per speaker: a Text block with H2 name, role line and bio. Optionally an image block with an initials graphic, alt text empty.</li>
+<li>Arrange in a two-column grid on desktop. Check on mobile that each speaker's heading comes directly before their bio in the stacked order.</li>
+</ol>
+
+<h3>Step 10: Register page and Form block</h3>
+<ol class="steps">
+<li>New Blank Page "Register", slug /register. Add the H1, intro and Code of Conduct link.</li>
+<li><strong>Add Block → Form</strong>. Open the block's edit panel → <strong>Content</strong> (or Fields) and delete the default fields you don't need.</li>
+<li>Add the fields from the copy table with their labels. Turn on <strong>Required</strong> for each required field. Put help text in the field's <strong>Description</strong>, never in the placeholder.</li>
+<li><strong>Storage</strong> tab: send submissions to your own email. Don't connect Mailchimp or Google Drive for a demo.</li>
+<li><strong>Post-Submit</strong> tab: paste the post-submit message. Set the submit button label to "Register".</li>
+<li>Set the header button link to /register if you haven't yet.</li>
+</ol>
+
+<h3>Step 11: Code of Conduct page</h3>
+<ol class="steps">
+<li>New Blank Page "Code of Conduct", slug /code-of-conduct. Add the full text with H2s and real lists.</li>
+<li>In the Pages panel, drag this page into <strong>Not Linked</strong> so it stays out of the main navigation but is still published. It's linked from the footer, Home and Register.</li>
+<li>Replace conduct@example.com with an address you control, and write it out as text (as here) so it's readable even where mailto doesn't open.</li>
+</ol>
+
+<h3>Step 12: Finish</h3>
+<ol class="steps">
+<li>Pages panel: order the main navigation as Events, Schedule, Talks, Speakers. Home is the site title link.</li>
+<li>Give every page an SEO title in the format "Page · Abuja Dev Meetup (concept)" (2.4.2 Page Titled).</li>
+<li>Upload a favicon via <strong>Settings → Favicon</strong> or Site Styles <span class="check">Check</span>.</li>
+<li>Run the whole Deliverable 5 checklist, then fill in the case study.</li>
+<li>Before the trial ends, take screenshots and screen recordings of key tests. The site goes offline if you don't subscribe.</li>
+</ol>
+</div></section>
+
+<!-- ================= 5 ================= -->
+<section class="part band" id="test"><div class="wrap">
+<span class="num">Deliverable 5</span>
+<h2>Accessibility test checklist</h2>
+<p class="lead">Run each check on every page unless noted, on the live site, logged out. Record pass, fail or N/A with a screenshot. Automated tools find only part of the issues, so the manual and screen reader passes matter most.</p>
+
+<h3>A. Automated: axe DevTools (browser extension)</h3>
+<table class="stack">
+<thead><tr><th>Check</th><th>How</th><th>WCAG</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Full-page scan, zero critical/serious issues</td><td>DevTools → axe DevTools → Scan all of my page. Repeat at mobile width.</td><td>Various</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Colour contrast</td><td>Review the "color-contrast" rule results, especially text over images</td><td>1.4.3</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Links and buttons have names</td><td>"link-name", "button-name" rules: social icons must pass after the footer script</td><td>2.4.4, 4.1.2</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Frames have titles</td><td>"frame-title" rule on Talks</td><td>4.1.2</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Images have alt</td><td>"image-alt" rule</td><td>1.1.1</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Form fields labelled</td><td>"label" rule on Register</td><td>1.3.1, 3.3.2, 4.1.2</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Valid autocomplete values</td><td>"autocomplete-valid" rule on Register</td><td>1.3.5</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Page language set</td><td>"html-has-lang", "html-lang-valid"</td><td>3.1.1</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Headings and landmarks</td><td>Best-practice rules "heading-order", "landmark-one-main", "region"</td><td>1.3.1, 2.4.6</td><td><span class="blank">&nbsp;</span></td></tr>
+</tbody></table>
+
+<h3>B. Automated: Lighthouse</h3>
+<table class="stack">
+<thead><tr><th>Check</th><th>How</th><th>WCAG</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Accessibility score per page, mobile and desktop</td><td>Chrome DevTools → Lighthouse → Accessibility only → Analyze. Run 3 times, record the median.</td><td>Various</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Read each failed audit, not just the score</td><td>A score of 100 doesn't mean conformance. List every flagged item.</td><td>Various</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Structured data present</td><td>Separately: paste Home's JSON-LD into validator.schema.org and Rich Results Test</td><td>N/A (SEO)</td><td><span class="blank">&nbsp;</span></td></tr>
+</tbody></table>
+
+<h3>C. Keyboard only (unplug or ignore the mouse)</h3>
+<table class="stack">
+<thead><tr><th>Check</th><th>How</th><th>WCAG</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Skip link appears on first Tab and works</td><td>Load page, Tab, Enter, Tab: focus is in main content</td><td>2.4.1</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Everything reachable and operable</td><td>Tab/Shift+Tab through all links, buttons, form fields, video controls; Enter/Space activate</td><td>2.1.1</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>No keyboard trap</td><td>Tab into and out of the YouTube iframe and the mobile menu</td><td>2.1.2</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Focus always visible, ring ≥2px, ≥3:1</td><td>Check on White, Light, Dark sections and on buttons</td><td>2.4.7, 1.4.11</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Focus not hidden by sticky header</td><td>Shift+Tab back up long pages; focused item must not be fully covered</td><td>2.4.11</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Logical focus order</td><td>Order matches the visual layout, especially Fluid Engine grids on mobile</td><td>2.4.3</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Mobile menu operable</td><td>At 375px: open menu with Enter, Tab through items, close with Escape or the close button, focus returns sensibly</td><td>2.1.1, 2.4.3</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Reflow at 320px / 400% zoom</td><td>No horizontal scroll on any page, schedule becomes cards</td><td>1.4.10</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Text spacing</td><td>Apply a text-spacing bookmarklet; no clipped or overlapping text</td><td>1.4.12</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>200% text resize</td><td>Firefox View → Zoom → Zoom text only, 200%</td><td>1.4.4</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Reduced motion</td><td>Turn on OS "reduce motion", reload: no animations, nothing stuck invisible</td><td>2.3.3 (AAA), 2.2.2</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Target size</td><td>Social icons and small links at least 24×24px or well spaced</td><td>2.5.8</td><td><span class="blank">&nbsp;</span></td></tr>
+</tbody></table>
+
+<h3>D. NVDA + Firefox (Windows)</h3>
+<table class="stack">
+<thead><tr><th>Check</th><th>How</th><th>WCAG</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Page title read on load</td><td>Load each page, listen for unique title</td><td>2.4.2</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>One H1, logical heading levels</td><td>NVDA+F7 → Headings list</td><td>1.3.1, 2.4.6</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Landmarks present</td><td>NVDA+F7 → Landmarks; D to jump between them</td><td>1.3.1</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Social links announced as "Abuja Dev Meetup on X, link"</td><td>NVDA+F7 → Links list, or Tab to the icons</td><td>2.4.4, 4.1.2</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Schedule table: caption, headers announced</td><td>T to the table; Ctrl+Alt+arrows: hear column and row headers as you move. Repeat at narrow window width (cards).</td><td>1.3.1</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Video frame named</td><td>Tab or arrow to the iframe: hear "Video: …" title</td><td>4.1.2</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Form: each field's label read on focus</td><td>Tab through fields in focus mode</td><td>1.3.1, 3.3.2</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Form: required state announced</td><td>Listen for "required" on required fields (from the attribute or the label text)</td><td>3.3.2, 4.1.2</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Form: field descriptions read</td><td>Email and Access requirements descriptions read with the field</td><td>1.3.1</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Form: errors announced on submit</td><td>Submit empty: is the error spoken without moving the cursor? Does focus move to the first invalid field?</td><td>3.3.1, 4.1.3</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Form: error tied to its field</td><td>Tab to an invalid field: is its error read with it?</td><td>3.3.1, 1.3.1</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Form: invalid format suggestion</td><td>Enter "abc" in email: is a helpful correction given?</td><td>3.3.3</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Form: success message announced</td><td>Submit valid: is the post-submit message spoken?</td><td>4.1.3</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Checkbox groups</td><td>Group label read with each option (fieldset/legend or equivalent)</td><td>1.3.1</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Dropdown</td><td>Label and selected value read; options navigable with arrows</td><td>4.1.2</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Event dates readable</td><td>Events list and item: date and time read in a sensible order</td><td>1.3.2</td><td><span class="blank">&nbsp;</span></td></tr>
+</tbody></table>
+
+<h3>E. VoiceOver + iOS Safari (iPhone)</h3>
+<table class="stack">
+<thead><tr><th>Check</th><th>How</th><th>WCAG</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Swipe order matches visual order</td><td>Swipe right through each page from the top</td><td>1.3.2, 2.4.3</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Rotor: headings and links</td><td>Rotor → Headings, swipe up/down; Rotor → Links</td><td>1.3.1, 2.4.4</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Mobile menu</td><td>Open the burger menu: its state is announced (expanded/collapsed) and focus goes into it</td><td>4.1.2</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Schedule cards keep headers</td><td>Rotor → Tables or swipe through a card: hear "Time", "Speaker" with values, no double reading</td><td>1.3.1</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Form labels and required</td><td>Double-tap each field: label, "required" and keyboard type (email keyboard for email)</td><td>3.3.2, 1.3.5</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>AutoFill offered</td><td>Name and email fields show contact AutoFill suggestions above the keyboard</td><td>1.3.5</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Errors announced</td><td>Submit empty: are errors spoken, and where does the VoiceOver cursor land?</td><td>3.3.1, 4.1.3</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Video plays with captions</td><td>Play each video, turn on captions</td><td>1.2.2</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Zoom and orientation</td><td>Pinch zoom allowed; landscape works</td><td>1.4.4, 1.3.4</td><td><span class="blank">&nbsp;</span></td></tr>
+</tbody></table>
+
+<h3>F. Content and media (manual)</h3>
+<table class="stack">
+<thead><tr><th>Check</th><th>How</th><th>WCAG</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Captions accurate and synced</td><td>Watch each video with captions on</td><td>1.2.2</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Transcript matches audio</td><td>Read along</td><td>1.2.1, 1.2.3</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Visual content described in audio</td><td>Anything shown on screen is also said</td><td>1.2.5</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Link text makes sense alone</td><td>Links list: no "click here", "read more"</td><td>2.4.4</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Links distinguishable without colour</td><td>Underlined in body text</td><td>1.4.1</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>Consistent navigation and help</td><td>Same nav and same footer contact on every page</td><td>3.2.3, 3.2.6</td><td><span class="blank">&nbsp;</span></td></tr>
+<tr><td>No auto-playing media or moving content over 5s</td><td>Check video and any galleries</td><td>1.4.2, 2.2.2</td><td><span class="blank">&nbsp;</span></td></tr>
+</tbody></table>
+</div></section>
+
+<!-- ================= 6 ================= -->
+<section class="part band" id="case"><div class="wrap">
+<span class="num">Deliverable 6</span>
+<h2>One-page case study template</h2>
+<p class="lead">Fill in only what you actually found. A short case study with real numbers and honest limits is stronger in an interview than a perfect-looking one. Copy the template below into your portfolio tool or a doc.</p>
+<div class="code"><div class="codehead"><strong>Case study template (Markdown)</strong><button class="copy" type="button">Copy</button></div><pre><code># Abuja Dev Meetup: accessible Squarespace build (case study)
+
+**Role:** Designer and builder (solo) · **Platform:** Squarespace 7.1, Fluid Engine
+**Target:** WCAG 2.2 AA · **Live site:** ________ · **Dates:** ________
+**Note:** Concept project. The organisation, events and speakers are fictional.
+
+## Summary (3 sentences)
+- Goal: ________
+- Approach: ________
+- Result: ________
+
+## Scores (fill with your real numbers; record the median of 3 Lighthouse runs)
+| Page | Lighthouse a11y before | after | axe issues before | after |
+|------|------|------|------|------|
+| Home | __ | __ | __ | __ |
+| Events | __ | __ | __ | __ |
+| Schedule | __ | __ | __ | __ |
+| Talks | __ | __ | __ | __ |
+| Speakers | __ | __ | __ | __ |
+| Register | __ | __ | __ | __ |
+| Code of Conduct | __ | __ | __ | __ |
+
+"Before" = template defaults with content added, before any custom code.
+Tool versions: Lighthouse __ · axe DevTools __ · NVDA __ / Firefox __ · iOS __
+
+## Issues found and fixed
+| # | Issue (what a user experienced) | WCAG criterion | How found | Fix | Verified with |
+|---|------|------|------|------|------|
+| 1 | ________ | ________ | ________ | ________ | ________ |
+| 2 | ________ | ________ | ________ | ________ | ________ |
+| 3 | ________ | ________ | ________ | ________ | ________ |
+| 4 | ________ | ________ | ________ | ________ | ________ |
+| 5 | ________ | ________ | ________ | ________ | ________ |
+
+## What Squarespace wouldn't let me fix
+| Issue | WCAG criterion | Why it can't be fixed (platform limit) | Workaround or mitigation | Impact on users |
+|------|------|------|------|------|
+| ________ | ________ | ________ | ________ | ________ |
+| ________ | ________ | ________ | ________ | ________ |
+
+## Screen reader findings
+- NVDA + Firefox: ________
+- VoiceOver + iOS Safari: ________
+
+## Before / after evidence
+- Screenshot or recording 1: ________ (before) → ________ (after)
+- Screenshot or recording 2: ________ (before) → ________ (after)
+
+## What I'd do next
+- ________
+- ________
+</code></pre></div>
+<div class="why"><strong>How to use it in an interview:</strong> lead with one issue you couldn't fix and what you did instead (documented it, worked around it, or reported it). That shows you understand the platform's limits, not just WCAG. Keep the scores table honest: if a score went down after a change, say why.</div>
+</div></section>
+
+</main>
+
+<footer class="band"><div class="wrap">
+<p>Build kit for <strong>Abuja Dev Meetup</strong>, a concept website for a fictional meetup. Speakers, venue and events are invented. Contrast ratios were calculated with the WCAG 2.x formula; all test results are left for you to fill in.</p>
+</div></footer>
+
+<script>
+{
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var code = b.closest('.code').querySelector('code').textContent;
+      var done = function (ok) { b.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(b.closest('.code').querySelector('code'));
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done(false);
+      };
+      try { navigator.clipboard.writeText(code).then(function () { done(true); }, fallback); } catch (e) { fallback(); }
+    });
+  });
+}
+</script>
+</body>
+</html>
