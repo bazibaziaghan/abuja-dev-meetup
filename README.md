@@ -11,6 +11,7 @@ Squarespace 7.1 (Fluid Engine) and aiming for WCAG 2.2 AA. The events, venue and
 | Path | What it is | Where it goes in Squarespace |
 |---|---|---|
 | `code/css.css` | Focus ring, link underlines, reduced motion, text-spacing safety | Pages → Custom Code → Custom CSS |
+| `code/style.css` | Visual layer: Home colour bands, pill buttons, H2 accent bars, page title banners, table styling | Pages → Custom Code → Custom CSS (below `css.css`) |
 | `code/header.html` | Skip link | Pages → Custom Code → Code Injection → Header |
 | `code/footer.html` | Footer accessibility script (landmarks, form autocomplete tokens) | Code Injection → Footer |
 | `code/schedule.html` | Accessible agenda table that reflows on small screens | Code Block on the Schedule page |

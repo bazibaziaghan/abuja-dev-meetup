@@ -1,0 +1,165 @@
+/* =============================================================
+   VISUAL LAYER (added after launch: "the site looks too bland")
+   Paste below the accessibility CSS in Custom CSS.
+   Bands are drawn with border-image + border-image-outset, which
+   paints a full-width colour behind an element without changing
+   layout, so the Home page stays ONE editable Markdown block.
+   Contrast (WCAG 1.4.3 / 1.4.11), all checked:
+     white on #163A2B 12.6:1 | #FFC845 on #163A2B 8.1:1
+     #14171C on #F5F0E6 15.8:1 | #0B6B3A on #F5F0E6 5.8:1
+     white on #0B6B3A 6.6:1 | #14171C on #FFC845 11.6:1
+   ============================================================= */
+
+/* --- Header: solid white (Header > Design > Colour > Solid) with
+       a yellow rule along its bottom edge ------------------------ */
+#header { border-bottom: 4px solid #FFC845; }
+
+/* Sections clip the full-width bands, so each band stops exactly at
+   the section edge (footer below, header above) instead of painting
+   over the footer. */
+#page .page-section { overflow: hidden; }
+
+/* --- Headings ------------------------------------------------- */
+h1 { letter-spacing: -0.02em; }
+h2 { letter-spacing: -0.01em; }
+/* short accent bar above every H2 (decorative only) */
+h2::before {
+  content: "";
+  display: block;
+  width: 3rem; height: 0.3rem;
+  margin-bottom: 0.6em;
+  background: #0B6B3A;
+  border-radius: 2px;
+}
+li::marker { color: #0B6B3A; }
+
+/* --- Home: shared band set-up -------------------------------- */
+.homepage #page .sqs-block-markdown .sqs-block-content > * {
+  margin: 0;
+  padding: 0.45em 0;
+}
+
+/* Band 1 - hero (children 1-4): dark green */
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(-n+4) {
+  color: #FFFFFF;
+  border-image-source: linear-gradient(#163A2B, #163A2B);
+  border-image-slice: 0 fill;
+  border-image-width: 0;
+  border-image-outset: 0 100vmax;
+}
+.homepage #page .sqs-block-markdown .sqs-block-content > :first-child {
+  border-image-outset: 400px 100vmax 0 100vmax; /* runs up under the white header */
+  padding-top: 2.5rem;
+}
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(4) {
+  padding: 1.25rem 0 4.5rem;
+}
+/* eyebrow pill */
+.homepage #page .sqs-block-markdown .sqs-block-content > :first-child {
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: #FFC845;
+}
+.homepage #page .sqs-block-markdown .sqs-block-content > h1 {
+  font-size: clamp(2.6rem, 6vw, 4.75rem);
+  line-height: 1.05;
+  max-width: 14ch;
+  padding: 0.5rem 0 1rem;
+}
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(3) {
+  font-size: 1.2rem;
+  max-width: 42ch;
+}
+/* hero links become buttons: Register (inside **bold**) is the
+   solid yellow primary; the agenda link is a white outline button */
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(4) a {
+  display: inline-block;
+  padding: 0.8em 1.4em;
+  margin: 0.25em 0.5em 0.25em 0;
+  border-radius: 999px;
+  border: 2px solid #FFFFFF;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  font-weight: 700;
+}
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(4) strong a {
+  background: #FFC845;
+  border-color: #FFC845;
+  color: #14171C !important;
+}
+
+/* Band 2 - "Next meetup" (children 5-9): cream card band */
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(n+5):nth-child(-n+9) {
+  border-image-source: linear-gradient(#F5F0E6, #F5F0E6);
+  border-image-slice: 0 fill;
+  border-image-width: 0;
+  border-image-outset: 0 100vmax;
+}
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(5) { padding-top: 3.5rem; }
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(9) { padding-bottom: 3.5rem; }
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(6) { color: #0B6B3A; }
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(7) { font-weight: 700; }
+
+/* Band 3 - About + Accessible (children 10-15): white */
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(10),
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(13) { padding-top: 3rem; }
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(15) { padding-bottom: 3.5rem; }
+
+/* Band 4 - call to action (children 16-18): accent green */
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(n+16) {
+  color: #FFFFFF;
+  border-image-source: linear-gradient(#0B6B3A, #0B6B3A);
+  border-image-slice: 0 fill;
+  border-image-width: 0;
+  border-image-outset: 0 100vmax;
+}
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(16) { padding-top: 3.5rem; }
+.homepage #page .sqs-block-markdown .sqs-block-content > :last-child {
+  border-image-outset: 0 100vmax 400px 100vmax; /* runs down to the footer */
+  padding: 1rem 0 2rem;
+}
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(16)::before { background: #FFC845; }
+.homepage #page .sqs-block-markdown .sqs-block-content > :last-child a {
+  display: inline-block;
+  padding: 0.8em 1.4em;
+  border-radius: 999px;
+  background: #FFC845;
+  color: #14171C !important;
+  text-decoration: none !important;
+  font-weight: 700;
+}
+
+/* Focus ring on dark bands: white ring (12.6:1 / 6.6:1) */
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(-n+4) a:focus-visible,
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(n+16) a:focus-visible {
+  outline: 3px solid #FFFFFF !important;
+  outline-offset: 3px !important;
+  box-shadow: none !important;
+}
+
+/* --- Inner pages: cream title banner behind the first H1 ------ */
+body:not(.homepage) #page .sqs-block-content > h1:first-child {
+  border-image-source: linear-gradient(#F5F0E6, #F5F0E6);
+  border-image-slice: 0 fill;
+  border-image-width: 0;
+  border-image-outset: 400px 100vmax 0 100vmax;
+  padding: 1rem 0 2.5rem;
+  margin-bottom: 2rem;
+}
+
+/* --- Schedule table polish ----------------------------------- */
+#page table { border-collapse: collapse; }
+#page table thead th { background: #163A2B; color: #FFFFFF; }
+#page table tbody tr:nth-child(even) { background: #F5F0E6; }
+
+
+/* --- Buttons: pill shape for header + form + block buttons ---- */
+.sqs-button-element--primary,
+.sqs-button-element--secondary,
+.header-actions .btn,
+.sqs-block-button-element,
+.form-submit-button,
+button[type="submit"] {
+  border-radius: 999px !important;
+}
+.header-actions .btn { background: #0B6B3A !important; color: #FFFFFF !important; }
