@@ -440,7 +440,7 @@ S['jsonld'] = r'''<!-- Event structured data for the NEXT meetup (#12).
   "inLanguage": "en-NG",
   "location": {
     "@type": "Place",
-    "name": "The Lattice Hall (fictional venue)",
+    "name": "The Lattice Hall",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Wuse II",
