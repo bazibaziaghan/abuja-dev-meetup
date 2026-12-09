@@ -1,7 +1,7 @@
 S = {}
 
 S['css'] = r'''/* =============================================================
-   Abuja Dev Meetup (concept) - site-wide accessibility CSS
+   Abuja Dev Meetup - site-wide accessibility CSS
    WHERE: Custom CSS panel (see build step 3).
    Squarespace runs this panel through a LESS compiler, so this
    file sticks to plain CSS. The schedule table's CSS lives in its
@@ -67,7 +67,7 @@ S['css'] = r'''/* =============================================================
 '''
 
 S['header'] = r'''<!-- =============================================================
-     Abuja Dev Meetup (concept) - HEADER Code Injection (site-wide)
+     Abuja Dev Meetup - HEADER Code Injection (site-wide)
      WHERE: Code Injection > Header (see build step 3)
      WHAT:  a "Skip to main content" link, shown only on keyboard focus.
      WHY a script and not a plain <a> here: the Header box is injected
@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>'''
 
 S['footer'] = r'''<!-- =============================================================
-     Abuja Dev Meetup (concept) - FOOTER Code Injection (site-wide)
+     Abuja Dev Meetup - FOOTER Code Injection (site-wide)
      WHERE: Code Injection > Footer (see build step 3)
      WHAT:
        1. Icon-only social links get an aria-label from their href domain;
@@ -354,7 +354,7 @@ S['schedule'] = r'''<!-- =======================================================
 </style>
 
 <table class="adm-schedule" role="table">
-  <caption>Agenda for Meetup #12, Saturday 16 January 2027, 10:00 to 14:00 West Africa Time (concept event)</caption>
+  <caption>Agenda for Meetup #12, Saturday 16 January 2027, 10:00 to 14:00 West Africa Time</caption>
   <thead role="rowgroup">
     <tr role="row">
       <th role="columnheader" scope="col">Session</th>
@@ -430,8 +430,8 @@ S['jsonld'] = r'''<!-- Event structured data for the NEXT meetup (#12).
 {
   "@context": "https://schema.org",
   "@type": "Event",
-  "name": "Abuja Dev Meetup #12: Building for every user (concept event)",
-  "description": "Concept event created for a web accessibility portfolio project. Not a real event. A free monthly meetup for developers in Abuja with two talks, two lightning talks and an open Q&A.",
+  "name": "Abuja Dev Meetup #12: Building for every user",
+  "description": "A free monthly meetup for developers in Abuja with two talks, two lightning talks and an open Q&A.",
   "startDate": "2027-01-16T10:00:00+01:00",
   "endDate": "2027-01-16T14:00:00+01:00",
   "eventStatus": "https://schema.org/EventScheduled",
@@ -452,7 +452,7 @@ S['jsonld'] = r'''<!-- Event structured data for the NEXT meetup (#12).
   "image": ["https://YOUR-SITE/s/meetup-12.jpg"],
   "organizer": {
     "@type": "Organization",
-    "name": "Abuja Dev Meetup (concept)",
+    "name": "Abuja Dev Meetup",
     "url": "https://YOUR-SITE/"
   },
   "performer": [

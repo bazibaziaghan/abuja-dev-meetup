@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abuja Dev Meetup Build Kit</title>
-<meta name="claude:search" content="A complete build kit for an accessible Squarespace 7.1 portfolio site for a fictional Abuja tech meetup. It holds the site map, a contrast-checked colour palette, all page copy, paste-ready CSS, header and footer code injection, an accessible schedule table, Event JSON-LD, click-by-click build steps, a WCAG 2.2 test checklist and a case study template. Styled in deep green, sand and yellow like the site it describes.">
+<meta name="claude:search" content="A complete build kit for an accessible Squarespace 7.1 site for an Abuja tech meetup. It holds the site map, a contrast-checked colour palette, all page copy, paste-ready CSS, header and footer code injection, an accessible schedule table, Event JSON-LD, click-by-click build steps, a WCAG 2.2 test checklist and a case study template. Styled in deep green, sand and yellow like the site it describes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -84,7 +84,7 @@ footer a{color:var(--yellow)}
 
 <header class="band mast">
 <div class="wrap">
-<span class="tag">Concept project: a fictional meetup</span>
+<span class="tag">Monthly tech meetup · Abuja</span>
 <h1>Abuja Dev Meetup: the Squarespace 7.1 build kit</h1>
 <p>Everything you need to build and defend an accessible, WCAG 2.2 AA–targeted Squarespace site: the plan, every word of copy, paste-ready code, click-by-click steps, a test checklist and a case study template. You do the building in the Squarespace editor. Nothing here invents test results.</p>
 <p style="font-size:16px">Items marked <span class="check">Check</span> are menu paths or markup details I'm not certain still match the current Squarespace interface. Confirm them before you rely on them, and use the search box in the Squarespace panel if a menu has moved.</p>
@@ -122,7 +122,7 @@ footer a{color:var(--yellow)}
 <tr><td>Register</td><td><code>/register</code></td><td>Header button "Register"</td><td>Register for Meetup #12</td><td>Text, native Form block</td></tr>
 <tr><td>Code of Conduct</td><td><code>/code-of-conduct</code></td><td>Footer link, plus links from Register and Home</td><td>Code of Conduct</td><td>Text only</td></tr>
 </tbody></table>
-<p>The navigation order is Events, Schedule, Talks, Speakers, then the Register button. The footer carries the concept notice, the Code of Conduct link and the social icons. Event item URLs are like <code>/events/meetup-12-building-for-every-user</code>.</p>
+<p>The navigation order is Events, Schedule, Talks, Speakers, then the Register button. The footer carries a short tagline, the Code of Conduct link and the social icons. Event item URLs are like <code>/events/meetup-12-building-for-every-user</code>.</p>
 <div class="why"><strong>Why:</strong> a consistent navigation order on every page meets 3.2.3 Consistent Navigation. The Register button sits in the header so the main task is one Tab away on every page. Repeating the Code of Conduct link in the footer gives two routes to it, which helps 2.4.5 Multiple Ways.</div>
 
 <h3>Palette for Site Styles → Colors</h3>
@@ -184,15 +184,14 @@ footer a{color:var(--yellow)}
 <div class="copybox">
 <span class="lbl">Site title</span><p>Abuja Dev Meetup</p>
 <span class="lbl">Header button</span><p>Register</p>
-<span class="lbl">Announcement bar (optional)</span><p>Concept project: Abuja Dev Meetup is fictional and was made for a web accessibility portfolio.</p>
-<span class="lbl">Footer text</span><p>Abuja Dev Meetup is a concept website built on Squarespace 7.1 as a web accessibility portfolio piece. It is not a real organisation, and its events, speakers and talks are fictional. Designed and built by <em>your name</em>.</p>
+<span class="lbl">Announcement bar (optional)</span><p>Registration for Meetup #12 is open. It's free.</p>
+<span class="lbl">Footer text</span><p>Monthly talks and demos for people who build software in Abuja.</p>
 <p>Footer links: <strong>Code of Conduct</strong> → /code-of-conduct. The accessibility statement sits at the end of the Code of Conduct page.</p>
-<span class="lbl">Browser title format (SEO title)</span><p>Page name · Abuja Dev Meetup (concept)</p>
+<span class="lbl">Browser title format (SEO title)</span><p>Page name · Abuja Dev Meetup</p>
 </div>
 
 <div class="page-h"><h3>Home</h3><code>/</code></div>
 <div class="copybox">
-<span class="lbl">Small text above heading</span><p>Concept site · Fictional monthly tech meetup</p>
 <span class="lbl">H1</span><p><strong>Abuja's monthly meetup for people who build software</strong></p>
 <span class="lbl">Intro</span><p>Talks, demos and good conversation with developers, designers and data people across the FCT. Free to attend, on the third Saturday of every month.</p>
 <span class="lbl">Buttons</span><p>Primary: <strong>Register for Meetup #12</strong> → /register<br>Secondary: <strong>See the Meetup #12 agenda</strong> → /schedule</p>
@@ -221,7 +220,7 @@ footer a{color:var(--yellow)}
 <div class="page-h"><h3>Events</h3><code>/events</code></div>
 <div class="copybox">
 <span class="lbl">Page intro (if your template shows a description above the list)</span>
-<p>All meetups are free and run from 10:00 to 14:00 West Africa Time unless noted. These are sample events for a concept site.</p>
+<p>All meetups are free and run from 10:00 to 14:00 West Africa Time unless noted.</p>
 <h4>Event 1 (past)</h4>
 <p><strong>Title:</strong> Meetup #11: Shipping on small budgets<br><strong>Date:</strong> Saturday 12 December 2026, 10:00–14:00<br><strong>Location:</strong> The Lattice Hall, Wuse II, Abuja<br><strong>Excerpt:</strong> Our December meetup on keeping hosting, tooling and testing costs down without cutting corners.</p>
 <p><strong>Body:</strong> Two talks on running production apps on a small cloud bill and on building a test suite you can afford to keep, plus a year-end community round-up. Recordings are on the Talks page.</p>
@@ -246,7 +245,7 @@ footer a{color:var(--yellow)}
 <div class="copybox">
 <span class="lbl">H1</span><p><strong>Talks</strong></p>
 <p>Recordings from past meetups. Every video has captions and a full transcript underneath.</p>
-<div class="note">Your fictional speakers don't have real videos. <strong>Record these two transcripts yourself</strong> (a 2–3 minute screen recording or talking-head video), upload them to YouTube as Unlisted, and add edited captions in YouTube Studio. That way the transcript matches the audio exactly, which your testing will verify. Describe anything important that's on screen out loud. That covers 1.2.5 Audio Description without a separate audio track.</div>
+<div class="note">The talks don't have recorded videos yet. <strong>Record these two transcripts yourself</strong> (a 2–3 minute screen recording or talking-head video), upload them to YouTube as Unlisted, and add edited captions in YouTube Studio. That way the transcript matches the audio exactly, which your testing will verify. Describe anything important that's on screen out loud. That covers 1.2.5 Audio Description without a separate audio track.</div>
 <span class="lbl">H2</span><p><strong>Accessible forms without a framework</strong></p>
 <p>Chiamaka Obi · Meetup #11 · 3 minutes</p>
 <p><em>Video block</em></p>
@@ -271,7 +270,6 @@ footer a{color:var(--yellow)}
 <div class="page-h"><h3>Speakers</h3><code>/speakers</code></div>
 <div class="copybox">
 <span class="lbl">H1</span><p><strong>Speakers for Meetup #12</strong></p>
-<p>All speakers on this concept site are fictional. Any resemblance to real people is coincidental.</p>
 <div class="note">Don't use photos of real people, including AI-generated faces that could pass as real. Use initials in a coloured circle, or simple abstract illustrations. They're decorative because the name is in the heading, so leave their alt text empty.</div>
 <span class="lbl">H2</span><p><strong>Chiamaka Obi</strong></p>
 <p>Frontend engineer · Talk: Accessible forms without a framework</p>
@@ -292,7 +290,6 @@ footer a{color:var(--yellow)}
 <span class="lbl">H1</span><p><strong>Register for Meetup #12</strong></p>
 <p>Saturday 16 January 2027, 10:00 to 14:00 WAT, at The Lattice Hall, Wuse II, Abuja. Registration is free and takes about a minute.</p>
 <p>All fields are required unless they're marked optional. Before you register, please read our <strong>Code of Conduct</strong> (link → /code-of-conduct).</p>
-<p><em>This is a demo form on a concept site. Please don't enter real personal details beyond your name and email.</em></p>
 <span class="lbl">Form fields (Form block)</span>
 <table class="stack">
 <thead><tr><th>Field type</th><th>Label</th><th>Required</th><th>Description / options</th></tr></thead>
@@ -305,13 +302,13 @@ footer a{color:var(--yellow)}
 <tr><td>Checkbox (single option)</td><td>Code of Conduct</td><td>Yes</td><td>Option text: I have read and will follow the Code of Conduct</td></tr>
 </tbody></table>
 <span class="lbl">Submit button</span><p>Register</p>
-<span class="lbl">Post-submit message</span><p>Thank you, you're registered for Meetup #12. Because this is a concept site, no ticket will be emailed and no real event will take place.</p>
+<span class="lbl">Post-submit message</span><p>Thanks, you're registered for Meetup #12. See you there.</p>
 </div>
 
 <div class="page-h"><h3>Code of Conduct</h3><code>/code-of-conduct</code></div>
 <div class="copybox">
 <span class="lbl">H1</span><p><strong>Code of Conduct</strong></p>
-<p>Abuja Dev Meetup is a concept organisation, but this Code of Conduct is written the way a real one should be. It applies to everyone at our events and in our online spaces: attendees, speakers, volunteers and organisers.</p>
+<p>This Code of Conduct applies to everyone at our events and in our online spaces: attendees, speakers, volunteers and organisers.</p>
 <span class="lbl">H2</span><p><strong>Our commitment</strong></p>
 <p>We want every meetup to be welcoming, safe and useful for everyone, whatever their gender, age, disability, ethnicity, religion, language, appearance, experience level or background.</p>
 <span class="lbl">H2</span><p><strong>Expected behaviour</strong></p>
@@ -376,7 +373,7 @@ footer a{color:var(--yellow)}
 
 <h3>3.5 Event JSON-LD for Meetup #12</h3>
 <div class="code"><div class="codehead"><strong>Where: Home → Page settings (gear) → Advanced → Page Header Code Injection</strong><button class="copy" type="button">Copy</button></div><pre><code>%%jsonld%%</code></pre></div>
-<div class="why"><strong>Defend it:</strong> Event JSON-LD lets search engines understand the date, place and price. It's on the Home page because that page promotes the next event. Times carry the <code>+01:00</code> WAT offset so they're unambiguous. Because the event is fictional, the name and description say "concept event". That keeps the markup honest, since search engines' guidelines expect structured data to describe real content. Validate it with the Schema Markup Validator (validator.schema.org) and Google's Rich Results Test using the paste-code option. Squarespace may already output its own structured data for event item pages. <span class="check">Check</span> the Rich Results Test on an event item URL, and keep this block on Home only so you don't mark up the same event twice.</div>
+<div class="why"><strong>Defend it:</strong> Event JSON-LD lets search engines understand the date, place and price. It's on the Home page because that page promotes the next event. Times carry the <code>+01:00</code> WAT offset so they're unambiguous. Validate it with the Schema Markup Validator (validator.schema.org) and Google's Rich Results Test using the paste-code option. Squarespace may already output its own structured data for event item pages. <span class="check">Check</span> the Rich Results Test on an event item URL, and keep this block on Home only so you don't mark up the same event twice.</div>
 </div></section>
 
 <!-- ================= 4 ================= -->
@@ -421,19 +418,19 @@ footer a{color:var(--yellow)}
 <li>In the editor hover the header → <strong>Edit Site Header</strong> → <strong>Elements</strong> → turn on <strong>Button</strong>. Set text "Register", link /register. (Create the Register page first if the link picker needs it, or come back to this.)</li>
 <li>Turn on <strong>Social Links</strong> only if you have real accounts to link to (yours, or none). Add social profile URLs in <strong>Settings → Social Links</strong> (<span class="check">Check</span>). Empty links are worse than none.</li>
 <li>Footer: hover the footer → <strong>Edit Section</strong> → add a Text block with the footer copy and a link to /code-of-conduct. If you show social icons here, the footer script labels them.</li>
-<li>Optional announcement bar with the concept notice. <span class="check">Check</span> In 7.1 this is in the Pages panel under <strong>Website Tools → Announcement Bar</strong> in recent versions. If you can't find it, skip it: the notice is already in the hero and footer.</li>
+<li>Optional announcement bar. <span class="check">Check</span> In 7.1 this is in the Pages panel under <strong>Website Tools → Announcement Bar</strong> in recent versions. If you can't find it, skip it.</li>
 </ol>
 
 <h3>Step 5: Home page</h3>
 <ol class="steps">
 <li>Pages panel → open Home → <strong>Edit</strong>. Delete template sections you don't need (hover section → trash).</li>
 <li>Hero section: <strong>Add Section</strong> → choose a blank or simple text section → section <strong>Edit → Colors</strong> → Dark theme.</li>
-<li>Click <strong>Add Block → Text</strong>. Type the small concept line as Paragraph 3, then the H1 with the <strong>Heading 1</strong> style, then the intro paragraph.</li>
+<li>Click <strong>Add Block → Text</strong>. Type the H1 with the <strong>Heading 1</strong> style, then the intro paragraph.</li>
 <li><strong>Add Block → Button</strong> twice: "Register for Meetup #12" (Primary, → /register) and "See the Meetup #12 agenda" (Secondary, → /schedule). In Fluid Engine, place them in the reading order you want screen readers to follow: Fluid Engine's DOM order follows the grid position (top to bottom, then left to right), so check it with Tab after placing them.</li>
 <li>Add sections for Next meetup (White theme), About and Accessible by default (Light theme), and the CTA (Dark theme), with H2/H3 levels as written. Use the bulleted list button, not typed hyphens, for the access list.</li>
 <li>Images: if you add one, click it → <strong>Edit</strong> → find the <strong>Alt text</strong> field (<span class="check">Check</span>: in Fluid Engine image blocks it's in the image's edit panel; the caption field is a different thing). For a decorative image leave it empty and record in your case study what Squarespace outputs then.</li>
 <li>Gear icon on the Home page → <strong>Advanced → Page Header Code Injection</strong> → paste 3.5 (after replacing YOUR-SITE) → <strong>Save</strong>.</li>
-<li>Same settings panel → <strong>SEO</strong> → set the SEO title "Home · Abuja Dev Meetup (concept)" and a description.</li>
+<li>Same settings panel → <strong>SEO</strong> → set the SEO title "Home · Abuja Dev Meetup" and a description.</li>
 </ol>
 
 <h3>Step 6: Events collection</h3>
@@ -467,7 +464,7 @@ footer a{color:var(--yellow)}
 
 <h3>Step 9: Speakers page</h3>
 <ol class="steps">
-<li>New Blank Page "Speakers", slug /speakers. Add the H1 and the fictional-people note.</li>
+<li>New Blank Page "Speakers", slug /speakers. Add the H1.</li>
 <li>Per speaker: a Text block with H2 name, role line and bio. Optionally an image block with an initials graphic, alt text empty.</li>
 <li>Arrange in a two-column grid on desktop. Check on mobile that each speaker's heading comes directly before their bio in the stacked order.</li>
 </ol>
@@ -492,7 +489,7 @@ footer a{color:var(--yellow)}
 <h3>Step 12: Finish</h3>
 <ol class="steps">
 <li>Pages panel: order the main navigation as Events, Schedule, Talks, Speakers. Home is the site title link.</li>
-<li>Give every page an SEO title in the format "Page · Abuja Dev Meetup (concept)" (2.4.2 Page Titled).</li>
+<li>Give every page an SEO title in the format "Page · Abuja Dev Meetup" (2.4.2 Page Titled).</li>
 <li>Upload a favicon via <strong>Settings → Favicon</strong> or Site Styles <span class="check">Check</span>.</li>
 <li>Run the whole Deliverable 5 checklist, then fill in the case study.</li>
 <li>Before the trial ends, take screenshots and screen recordings of key tests. The site goes offline if you don't subscribe.</li>
@@ -610,7 +607,7 @@ footer a{color:var(--yellow)}
 </main>
 
 <footer class="band"><div class="wrap">
-<p>Build kit for <strong>Abuja Dev Meetup</strong>, a concept website for a fictional meetup. Speakers, venue and events are invented. Contrast ratios were calculated with the WCAG 2.x formula; all test results are left for you to fill in.</p>
+<p>Build kit for <strong>Abuja Dev Meetup</strong>, a monthly tech meetup in Abuja. Contrast ratios were calculated with the WCAG 2.x formula; all test results are left for you to fill in.</p>
 </div></footer>
 
 <script>

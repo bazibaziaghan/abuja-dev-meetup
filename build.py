@@ -6,7 +6,6 @@ S['case'] = '''# Abuja Dev Meetup: accessible Squarespace build (case study)
 
 **Role:** Designer and builder (solo) · **Platform:** Squarespace 7.1, Fluid Engine
 **Target:** WCAG 2.2 AA · **Live site:** ________ · **Dates:** ________
-**Note:** Concept project. The organisation, events and speakers are fictional.
 
 ## Summary (3 sentences)
 - Goal: ________

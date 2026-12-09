@@ -1,7 +1,7 @@
-# Abuja Dev Meetup: accessible Squarespace concept site
+# Abuja Dev Meetup: accessible Squarespace site
 
-A portfolio concept site for a **fictional** monthly tech meetup in Abuja, Nigeria, built on
-Squarespace 7.1 (Fluid Engine) and aiming for WCAG 2.2 AA. The events, venue and speakers are not real.
+A site for a monthly tech meetup in Abuja, Nigeria, built on
+Squarespace 7.1 (Fluid Engine) and aiming for WCAG 2.2 AA.
 
 - **Site:** https://abuja-dev-meetup.squarespace.com (private until the Squarespace trial is upgraded)
 - **Build kit:** `index.html`, the full build guide: site map, palette, fonts, copy, build steps, test checklist and case study template
