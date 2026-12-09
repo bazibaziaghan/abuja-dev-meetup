@@ -39,8 +39,8 @@ li::marker { color: #0B6B3A; }
   padding: 0.45em 0;
 }
 
-/* Band 1 - hero (children 1-4): dark green */
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(-n+4) {
+/* Band 1 - hero (children 1-3): dark green */
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(-n+3) {
   color: #FFFFFF;
   border-image-source: linear-gradient(#163A2B, #163A2B);
   border-image-slice: 0 fill;
@@ -51,28 +51,22 @@ li::marker { color: #0B6B3A; }
   border-image-outset: 400px 100vmax 0 100vmax; /* runs up under the white header */
   padding-top: 2.5rem;
 }
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(4) {
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(3) {
   padding: 1.25rem 0 4.5rem;
-}
-/* eyebrow pill */
-.homepage #page .sqs-block-markdown .sqs-block-content > :first-child {
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
-  color: #FFC845;
 }
 .homepage #page .sqs-block-markdown .sqs-block-content > h1 {
   font-size: clamp(2.6rem, 6vw, 4.75rem);
   line-height: 1.05;
   max-width: 14ch;
-  padding: 0.5rem 0 1rem;
+  padding: 2.5rem 0 1rem;
 }
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(3) {
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(2) {
   font-size: 1.2rem;
   max-width: 42ch;
 }
 /* hero links become buttons: Register (inside **bold**) is the
    solid yellow primary; the agenda link is a white outline button */
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(4) a {
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(3) a {
   display: inline-block;
   padding: 0.8em 1.4em;
   margin: 0.25em 0.5em 0.25em 0;
@@ -82,43 +76,43 @@ li::marker { color: #0B6B3A; }
   text-decoration: none !important;
   font-weight: 700;
 }
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(4) strong a {
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(3) strong a {
   background: #FFC845;
   border-color: #FFC845;
   color: #14171C !important;
 }
 
-/* Band 2 - "Next meetup" (children 5-9): cream card band */
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(n+5):nth-child(-n+9) {
+/* Band 2 - "Next meetup" (children 4-8): cream card band */
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(n+4):nth-child(-n+8) {
   border-image-source: linear-gradient(#F5F0E6, #F5F0E6);
   border-image-slice: 0 fill;
   border-image-width: 0;
   border-image-outset: 0 100vmax;
 }
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(5) { padding-top: 3.5rem; }
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(9) { padding-bottom: 3.5rem; }
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(6) { color: #0B6B3A; }
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(7) { font-weight: 700; }
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(4) { padding-top: 3.5rem; }
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(8) { padding-bottom: 3.5rem; }
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(5) { color: #0B6B3A; }
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(6) { font-weight: 700; }
 
-/* Band 3 - About + Accessible (children 10-15): white */
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(10),
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(13) { padding-top: 3rem; }
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(15) { padding-bottom: 3.5rem; }
+/* Band 3 - About + Accessible (children 9-14): white */
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(9),
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(12) { padding-top: 3rem; }
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(14) { padding-bottom: 3.5rem; }
 
-/* Band 4 - call to action (children 16-18): accent green */
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(n+16) {
+/* Band 4 - call to action (children 15-17): accent green */
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(n+15) {
   color: #FFFFFF;
   border-image-source: linear-gradient(#0B6B3A, #0B6B3A);
   border-image-slice: 0 fill;
   border-image-width: 0;
   border-image-outset: 0 100vmax;
 }
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(16) { padding-top: 3.5rem; }
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(15) { padding-top: 3.5rem; }
 .homepage #page .sqs-block-markdown .sqs-block-content > :last-child {
   border-image-outset: 0 100vmax 400px 100vmax; /* runs down to the footer */
   padding: 1rem 0 2rem;
 }
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(16)::before { background: #FFC845; }
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(15)::before { background: #FFC845; }
 .homepage #page .sqs-block-markdown .sqs-block-content > :last-child a {
   display: inline-block;
   padding: 0.8em 1.4em;
@@ -130,8 +124,8 @@ li::marker { color: #0B6B3A; }
 }
 
 /* Focus ring on dark bands: white ring (12.6:1 / 6.6:1) */
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(-n+4) a:focus-visible,
-.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(n+16) a:focus-visible {
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(-n+3) a:focus-visible,
+.homepage #page .sqs-block-markdown .sqs-block-content > :nth-child(n+15) a:focus-visible {
   outline: 3px solid #FFFFFF !important;
   outline-offset: 3px !important;
   box-shadow: none !important;
